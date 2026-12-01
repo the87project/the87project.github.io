@@ -1229,6 +1229,68 @@ window.THE87_GOATCOUNTER = 'the87project';
 
 const ENTRIES = [
   {
+    id: 'voting-intention-late-nov-2026',
+    cat: 'votingintention', catLabel: 'Voting Intention', date: 'Nov 2026',
+    question: 'If there were an election tomorrow?',
+    groups: [
+      {label:'Labour', pct:25, color:'#DC241F'},
+      {label:'Conservative', pct:22, color:'#0087DC'},
+      {label:'Reform UK', pct:22, color:'#12B6CF'},
+      {label:'Liberal Democrat', pct:12, color:'#FAA61A'},
+      {label:'Green', pct:10, color:'#6AB023'},
+      {label:'Other parties', pct:9, color:'#A9A69E'},
+    ],
+    analysis: "Three weeks ago YouGov called Labour's lead the biggest since its tracker restarted. It was six points, then four, and now three. Labour is down two to 22 seats while Reform gains one and draws level with the Conservatives, 19 seats each. Nobody has overtaken anyone, which is the point: the front of this bus is now a dead heat between second and third, with the leader drifting back towards them. Restore Britain reaches 4%, its highest here. The published figures add to exactly 100 and no don't-know is given, so these 87 are decided voters.",
+    source: 'YouGov for The Times and Sky News, 22\u201323 November 2026 (n=2,246 GB adults). Restore Britain 4%, SNP 2%, Plaid Cymru 1% and Others 2% are combined here as \u2018Other parties\u2019.',
+    url: 'https://yougov.com/en-gb/articles/56028-voting-intention-22-23-november-2026-lab-25-con-22-ref-22-ld-12-grn-10'
+  },
+  {
+    id: 'brexit-success-failure-2026',
+    cat: 'politics', catLabel: 'Politics', date: 'Nov 2026',
+    question: 'Which comes closest to your view on Brexit?',
+    tags: 'brexit eu europe referendum leave remain rejoin',
+    groups: [
+      {label:'A failure, and always was going to be', pct:42, color:'#C93B32'},
+      {label:'A failure, but could have been a success', pct:22, color:'#E28A2B'},
+      {label:'A success, and always was going to be', pct:9, color:'#4C9A3F'},
+      {label:'A success, but could have been a failure', pct:8, color:'#2AA198'},
+      {label:'Something else', pct:4, color:'#6B4FA0'},
+      {label:"Don't know", pct:15, color:'#A9A69E'},
+    ],
+    analysis: "Fifty-six of the 87 call Brexit a failure, but they are not one group. Thirty-seven say it was never going to work. Nineteen say it could have worked and was handled badly. That second group is the interesting one, because it is the only part of the bus that a different Brexit might have satisfied. Fifteen passengers call it a success, split the same way. Thirteen still do not know, a decade on from the vote. Drawn from 5,377 respondents, one of the largest samples on this site, and the percentages add to exactly 100 with don't know printed as a real answer rather than left as a remainder.",
+    source: 'YouGov daily question, 20 November 2026 (n=5,377 GB adults).',
+    url: 'https://yougov.com/en-gb/daily-results/20261120-2072a-1'
+  },
+  {
+    id: 'burnham-favourability-2026',
+    cat: 'politics', catLabel: 'Politics', date: 'Nov 2026',
+    question: 'Do you have a favourable or unfavourable opinion of Andy Burnham?',
+    tags: 'burnham prime minister favourability approval leaders',
+    groups: [
+      {label:'Favourable', pct:49, color:'#2AA198'},
+      {label:'Unfavourable', pct:41, color:'#C93B32'},
+      {label:'Neither or no view', pct:10, color:'#A9A69E'},
+    ],
+    analysis: "Forty-two passengers favourable against 36 unfavourable is a thin margin, and it is still the best a sitting prime minister has managed since May 2020. The comparison is what carries it: every other leader YouGov tested is underwater, Badenoch on net minus 13, Davey minus 12, Polanski minus 37 and Farage minus 45, with 56% viewing Farage very unfavourably. Burnham's plus 8 is less a mandate than the only positive number on the board. The 9 remaining seats are a remainder, since YouGov published the two headline figures without a don't-know.",
+    source: 'YouGov, 11\u201312 November 2026 (n=2,301 GB adults). Favourable and unfavourable are as published; the 10% is the unprinted remainder.',
+    url: 'https://yougov.com/en-gb/articles/55981-political-favourability-ratings-november-2026'
+  },
+  {
+    id: 'economic-outlook-nov-2026',
+    cat: 'economy', catLabel: 'Economy', date: 'Nov 2026',
+    question: 'Will the economy improve over the next 12 months? (November)',
+    tags: 'economy optimism recession inflation prices outlook',
+    groups: [
+      {label:'Get worse', pct:67, color:'#C93B32'},
+      {label:'Stay the same', pct:16, color:'#E28A2B'},
+      {label:'Improve', pct:13, color:'#2AA198'},
+      {label:"Don't know", pct:4, color:'#A9A69E'},
+    ],
+    analysis: "This is the October bus on this site, one month on, and it has got worse. Fifty-nine passengers now expect the economy to decline, up from 56, and 11 expect it to improve, down from 12. Ipsos puts its net optimism at minus 54 against minus 50 a month earlier, and its long-run average at minus 19, so this is roughly three times the usual gloom. The same survey found inflation up seven points as a named concern, now level with immigration as the biggest issue in the country at 37% each.",
+    source: 'Ipsos Issues Index, 4\u201310 November 2026 (n=1,025 GB adults, telephone). The three options are as published; the 4% don\u2019t know is the unprinted remainder.',
+    url: 'https://www.ipsos.com/en-uk/inflation-concern-rises-join-immigration-biggest-issue-facing-britain'
+  },
+  {
     id: 'voting-intention-mid-nov-2026',
     cat: 'votingintention', catLabel: 'Voting Intention', date: 'Nov 2026',
     question: 'If there were an election tomorrow?',
