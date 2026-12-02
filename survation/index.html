@@ -79,6 +79,8 @@ details.tbl th{font-weight:700; color:var(--ink);}
 .about p:first-child{margin-top:0;}
 .about a{color:var(--accent); font-weight:600; text-underline-offset:3px; text-decoration-thickness:1px;}
 .sig{font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:15px; letter-spacing:.01em; color:var(--ink);}
+#analyticsNote{margin-top:14px; font-size:13px; color:var(--slate); line-height:1.6; max-width:760px;}
+#analyticsNote[hidden]{display:none;}
 
 @media (max-width:640px){
   .wrap{padding:0 16px;}
@@ -132,6 +134,7 @@ details.tbl th{font-weight:700; color:var(--ink);}
     <p><strong>How the passengers are counted.</strong> Each percentage is multiplied by 87 and given its whole seats first; any seats still unassigned go, one at a time, to the answers with the largest fractions left over, so every bus holds exactly 87 people. Where Survation publishes no figure for the rest of a group, those passengers are shown in a faded grey and labelled as such. Nothing has been estimated or split.</p>
     <p><strong>Who moves?</strong> The passengers are not tracked individuals. Each figure comes from a different sample of people, so the movement is just a way of seeing how many hold each answer change from one moment to the next; it does not show particular people changing their minds.</p>
     <p class="sig">Anna Glynn-Henley · <a href="https://the87project.com/">the87project.com</a></p>
+    <p class="footer-note" id="analyticsNote" hidden>This page counts visits with GoatCounter: anonymous, no cookies, nothing that identifies you.</p>
   </div>
 </section>
 </main>
@@ -498,6 +501,20 @@ window.addEventListener('beforeprint', function(){ document.querySelectorAll('de
 window.addEventListener('afterprint', function(){ document.querySelectorAll('details.tbl').forEach(function(d){ d.open = !!d.dataset.was; }); });
 var host = document.getElementById('buses');
 BUSES.forEach(function(def, n){ host.appendChild(build(def, n)); });
+})();
+</script>
+<script>
+// privacy-friendly analytics (GoatCounter), same wrapper and site code as the main site:
+// never runs when Do Not Track is on, and only then reveals the footer note
+window.THE87_GOATCOUNTER = 'the87project';
+(function(){
+  var code = window.THE87_GOATCOUNTER;
+  if(!code || navigator.doNotTrack === '1') return;
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+  document.head.appendChild(s);
+  var n = document.getElementById('analyticsNote'); if(n) n.hidden = false;
 })();
 </script>
 </body>
