@@ -787,6 +787,8 @@ body{background:var(--bg); color:var(--ink);}
 /* top bar */
 nav[aria-label="Site header"]{background:transparent; border-bottom:none;}
 nav[aria-label="Site header"] .nav-inner{max-width:none; padding:0 16px;}
+/* no room for this in the bar on a phone; it lives in the Index menu instead */
+@media (max-width:640px){ #navQuiz{display:none;} }
 nav[aria-label="Site header"] .brand{display:none;}
 nav[aria-label="Site header"].scrolled .brand{display:inline;}
 .nav-right{width:100%; justify-content:space-between;}
@@ -1047,7 +1049,7 @@ body.has-tray{padding-bottom:110px;}
   <div class="nav-inner">
     <span class="brand">The <span class="brand-87">87</span></span>
     <div class="nav-right">
-      <button type="button" class="nav-link nav-menu-btn" id="navIndex" aria-expanded="false" aria-controls="navMenu">Index <span aria-hidden="true">&#9662;</span></button><a class="nav-link" href="#about" id="navAbout">About</a>
+      <button type="button" class="nav-link nav-menu-btn" id="navIndex" aria-expanded="false" aria-controls="navMenu">Index <span aria-hidden="true">&#9662;</span></button><a class="nav-link" href="where-you-sit/" id="navQuiz">Where you sit</a><a class="nav-link" href="#about" id="navAbout">About</a>
       <button id="navSearch" class="nav-search" type="button" aria-label="Open search" title="Search the polls" aria-expanded="false" aria-controls="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
       <div class="searchbar" id="searchbar" role="search">
         <input id="searchInput" class="search-input" type="search" placeholder="Search the polls, e.g. poverty, women, NHS, Farage" aria-label="Search polls" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list">
@@ -1168,6 +1170,7 @@ body.has-tray{padding-bottom:110px;}
       <a href="#about" data-goto="about">About</a>
       <a href="#methodology" data-goto="about" data-anchor="methodology">Methodology &amp; sources</a>
       <a href="#our-buses" data-goto="about" data-anchor="our-buses">Our buses</a>
+      <a href="where-you-sit/">Where you sit: how voters who share your views say they would vote</a>
       <a href="survation/">Survation, a popular leader of an unpopular party, visualized</a>
       <a href="#" data-download="csv">Download the data (CSV)</a>
       <a href="#" data-download="json">Download the data (JSON)</a>
@@ -4946,6 +4949,15 @@ openFromHash();
       a.addEventListener('click', e => { e.preventDefault(); t.click(); closeMenu(); setTimeout(() => go(document.querySelector('.layout')), 30); });
       menu.appendChild(a);
     });
+    /* "Where you sit" is its own page, not a category, so it goes in as a real link at the end */
+    (function(){
+      const q = document.getElementById('navQuiz'); if(!q) return;
+      const a = document.createElement('a'); a.href = q.getAttribute('href');
+      a.innerHTML = '<span></span><i></i>';
+      a.firstChild.textContent = q.textContent.trim();
+      a.lastChild.textContent = '\u2192';
+      menu.appendChild(a);
+    })();
     idx.addEventListener('click', e => { e.preventDefault(); const open = menu.hidden; menu.hidden = !open; idx.setAttribute('aria-expanded', String(open)); if(open){ const f = menu.querySelector('a'); if(f) f.focus({preventScroll:true}); } });
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && !menu.hidden){ closeMenu(); idx.focus(); } });
     document.addEventListener('click', e => { if(!menu.hidden && !menu.contains(e.target) && !idx.contains(e.target)) closeMenu(); });
