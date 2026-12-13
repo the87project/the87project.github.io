@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where you sit: how voters who share your views say they would vote · The 87 Project</title>
-<meta name="description" content="Answer as many of 23 questions as you like and see how 87 people in England who answered the same way said they would vote. Built from the British Election Study. Not advice.">
+<meta name="description" content="Answer as many of 19 questions as you like and see how 87 people in England who answered the same way said they would vote. Built from the British Election Study. Not advice.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#D9D8D2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
@@ -145,6 +145,10 @@ a{color:inherit;}
 
 .wiz{margin-top:22px; border:2px solid var(--ink); background:var(--card); max-width:820px; padding:22px 22px 18px;}
 .wiz .grp{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--slate);}
+/* tells people the bus above is the answer, not just decoration */
+.watch{display:flex; align-items:center; gap:9px; margin-top:18px; max-width:820px; font-size:14px; color:var(--slate);}
+.watch i{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); flex:none;}
+.wiz .hint{display:block; margin-top:7px; font-weight:400; font-size:14.5px; line-height:1.45; color:var(--slate);}
 .prog{height:8px; background:var(--rule); margin:8px 0 18px; border:1px solid var(--ink);}
 .prog i{display:block; height:100%; background:var(--accent); transition:width .3s;}
 .wiz fieldset{border:0; padding:0; margin:0; min-width:0;}
@@ -283,7 +287,7 @@ nav[aria-label="Site header"].scrolled .nav-inner{transform:translateY(-90px); o
   <div class="wrap">
     <p class="route-tag"><i aria-hidden="true"></i>Where you sit</p>
     <h1>How do people who think like you say they would vote?</h1>
-    <p class="lede">Answer as many of the 23 questions as you like, one at a time. You can skip any, go back and change an answer, or stop and see your result whenever you want. Every answer redraws the bus: 87 people in England who answered the way you did, and how they said they would vote in May 2026. Nothing here tells you how to vote, and nothing you tick leaves your device.</p>
+    <p class="lede">Answer as many of the 19 questions as you like, one at a time. You can skip any, go back and change an answer, or stop and see your result whenever you want. Every answer redraws the bus: 87 people in England who answered the way you did, and how they said they would vote in May 2026. Nothing here tells you how to vote, and nothing you tick leaves your device.</p>
     <p class="credit">Data: British Election Study Internet Panel, wave 31 (fieldwork 8 May to 3 June 2026). This page is my own work, at <a href="https://the87project.com/">the87project.com</a>; it is not produced or endorsed by the British Election Study.</p>
   </div>
 </section>
@@ -291,7 +295,7 @@ nav[aria-label="Site header"].scrolled .nav-inner{transform:translateY(-90px); o
 <div class="stick" id="stick" role="region" aria-label="Your result" aria-live="off">
   <div class="wrap">
     <div>
-      <div class="res-head"><span class="t" id="resTitle">Before you answer anything</span><span class="c" id="resCount">0 of 23 answered</span></div>
+      <div class="res-head"><span class="t" id="resTitle">Before you answer anything</span><span class="c" id="resCount">0 of 19 answered</span></div>
       <div class="room-wrap" id="busWrap"></div>
     </div>
     <div>
@@ -305,7 +309,9 @@ nav[aria-label="Site header"].scrolled .nav-inner{transform:translateY(-90px); o
 <section class="qs" aria-labelledby="h-q">
   <h2 id="h-q">Your questions</h2>
   <p class="sub">Skip any you'd rather not answer, and go back whenever you like. "Don't know" counts as an answer and is treated differently from skipping, because people who say they don't know vote differently from people who weren't asked.</p>
-  <div class="wiz" id="wiz"><div id="wizBody"></div></div>
+  <p class="watch"><i aria-hidden="true"></i>Watch the bus as you answer — it redraws every time.</p>
+
+<div class="wiz" id="wiz"><div id="wizBody"></div></div>
 
   <div class="final" id="final" hidden><h3 id="finalHead"></h3><p id="finalBody"></p></div>
 
@@ -320,19 +326,19 @@ nav[aria-label="Site header"].scrolled .nav-inner{transform:translateY(-90px); o
     <p><strong>The method.</strong> A statistical model (weighted multinomial logistic regression) estimates, from the answers you give, how likely each party is among people who answered like you. It was trained with answers hidden at random so that it can give an estimate from any number of answers, including none. The ranges come from 60 refits of the model on resampled respondents. Each range is the model's estimate plus or minus the spread across those refits. It shows how sure the model is about the average for people like you, not how sure anyone can be about one person, and it does not cover the model being wrong in ways the refits cannot show (see the calibration note below).</p>
     <p><strong>Does it work?</strong> I tested it on a quarter of the respondents it had never seen. With no answers it can only guess the biggest party, so it is right 27% of the time. With more answers it improves:</p>
     <table class="mt"><thead><tr><th>Questions answered</th><th>Picks the right party</th></tr></thead><tbody id="byn"></tbody></table>
+    <p>The model was also fitted with four things the survey recorded that this page does not ask for — age, education, housing and region. They always count as unanswered here, the same way a skipped question does. The figures above come from hiding answers at random, so they assume the missing ones are a random mix rather than always those four; treat them as close rather than exact.</p>
     <p>When the model said a party was about 60% likely, people did vote that way about 60% of the time, so the percentages are reasonably calibrated. It was a little overconfident at the top end:</p>
     <table class="mt"><thead><tr><th>Model's top choice said</th><th>Actually right</th><th>Cases</th></tr></thead><tbody id="cal"></tbody></table>
     <p><strong>What it can't tell you.</strong></p>
     <ul>
       <li>It is a model of what people said they would vote in May 2026, not what they did or will do. Opinion has moved since.</li>
       <li>The BES panel is an online panel, weighted to match the population, but it is not a random sample, so treat the figures as estimates.</li>
-      <li>Even 23 questions leave out a great deal: local issues, leaders, tactical voting and the things that matter most to you.</li>
+      <li>Even 19 questions leave out a great deal: local issues, leaders, tactical voting and the things that matter most to you.</li>
       <li>It only sees the answers you give. A single answer shifts the odds only modestly, and no single answer settles which party someone backs.</li>
       <li>The model adds up the effect of each answer. It does not pick up combinations, such as an answer that means one thing for older people and another for younger people.</li>
-      <li>The last four questions (age group, education, housing and region) are optional. They are used only to find people like you, and are not stored or sent anywhere.</li>
       <li>The same model is used for everyone and for every party. No party has been given a position by me.</li>
     </ul>
-    <p><strong>Questions.</strong> The wording follows the BES variable labels and response options, checked question by question against the dataset itself. Scales running from 0 to 10 in the survey are grouped into five steps here, and the same grouping was used when fitting the model; on those scales the survey labelled only the two ends, so the wording of the middle options is mine. Age, education and housing are likewise grouped from the survey's longer lists.</p>
+    <p><strong>Questions.</strong> The wording follows the BES variable labels and response options, checked question by question against the dataset itself. Scales running from 0 to 10 in the survey are grouped into five steps here, and the same grouping was used when fitting the model; on those scales the survey labelled only the two ends, so the wording of the middle options is mine.</p>
     <p><strong>Data licence.</strong> BES data are used under its terms of use. Only the fitted model is on this page, not the survey data, and no individual respondent can be identified from it. The BES does not endorse this page. Citation: Fieldhouse, E., J. Green, G. Evans, J. Mellon, C. Prosser, J. Bailey, R. de Geus, H. Schmitt, C. van der Eijk, J. Griffiths, &amp; S. Perrett. (2026) British Election Study Internet Panel Waves 1-31. DOI: 10.5255/UKDA-SN-8202-4</p>
     <p class="sig">Anna Glynn-Henley · <a href="https://the87project.com/">the87project.com</a></p>
     <p class="footer-note" id="analyticsNote" hidden>This page counts visits with GoatCounter: anonymous, no cookies, nothing that identifies you. Your answers are not sent anywhere.</p>
@@ -485,13 +491,12 @@ var QS = [
  {id:'changeCrime', s:'Crime levels', q:'Is crime getting higher or lower?', opts:['Getting a lot lower','Getting a little lower','Staying about the same','Getting a little higher','Getting a lot higher'], grp:'A few more views'},
  {id:'israelPalestine', s:'Israel and Palestine', q:'In the Israeli-Palestinian conflict, which side do you sympathise with more?', opts:['Much more with the Israeli side','A little more with the Israeli side','Neither side or both equally','A little more with the Palestinian side','Much more with the Palestinian side'], grp:'A few more views'},
  {id:'lr2', s:'Big business', q:'Big business takes advantage of ordinary people.', opts:AGREE, grp:'A few more views'},
- {id:'lr4', s:'Rich and poor', q:'There is one law for the rich and one for the poor.', opts:AGREE, grp:'A few more views'},
- {id:'ageGroup', s:'Age group', q:'Which age group are you in?', opts:AGE, nodk:true, grp:'About you (optional)'},
- {id:'p_edlevel', s:'Education', q:'What is your highest level of education?', opts:['No qualifications, or below GCSE','GCSE','A-level','Undergraduate degree','Postgraduate degree'], nodk:true, grp:'About you (optional)'},
- {id:'p_housing', s:'Housing', q:'Which best describes where you live?', opts:['I own my home outright','I own with a mortgage, or through shared ownership','I rent from a private landlord','I rent from a council or housing association','I live with family, or another arrangement'], nodk:true, grp:'About you (optional)'},
- {id:'gor', s:'Region', q:'Which region of England do you live in?', opts:['North East','North West','Yorkshire and the Humber','East Midlands','West Midlands','East of England','London','South East','South West'], nodk:true, grp:'About you (optional)'}
+ {id:'lr4', s:'Rich and poor', q:'There is one law for the rich and one for the poor.', opts:AGREE, grp:'A few more views'}
 ];
-var ACCALL = Math.round(MODEL.metrics.byn[MODEL.metrics.byn.length-1].acc*100);
+/* the four demographic questions were dropped from the page but remain in the
+   model as permanently unanswered, so quote the row for the number now askable */
+var BYN = MODEL.metrics.byn.filter(function(r){ return r.n <= QS.length; });
+var ACCALL = Math.round(BYN[BYN.length-1].acc*100);
 var finished = false;
 var ITEM = {}; MODEL.items.forEach(function(it){ ITEM[it.id] = it; });
 var answers = {};   // id -> option index, or 'dk'
@@ -628,7 +633,10 @@ function draw(focus){
   var q = QS[cur]; body.innerHTML = '';
   body.appendChild(el('div','grp',groupOf(cur) + ' · question ' + (cur+1) + ' of ' + QS.length));
   var prog = el('div','prog'); prog.setAttribute('role','presentation'); var bar = el('i'); bar.style.width = ((cur) / QS.length * 100) + '%'; prog.appendChild(bar); body.appendChild(prog);
-  var fs = el('fieldset'), lg = el('legend'), qt = el('span','qt',q.q); qt.tabIndex = -1; qt.id = 'qt'; lg.appendChild(qt); fs.appendChild(lg);
+  var fs = el('fieldset'), lg = el('legend'), qt = el('span','qt',q.q); qt.tabIndex = -1; qt.id = 'qt'; lg.appendChild(qt);
+  /* say what is being asked for: the statements are long and easy to misread as true/false */
+  lg.appendChild(el('span','hint', q.opts === AGREE ? 'How much do you agree or disagree?' : 'Which comes closest to your view?'));
+  fs.appendChild(lg);
   var box = el('div','opts');
   function add(val, text, cls){
     var id = 'q_' + q.id + '_' + val, inp = document.createElement('input'), lab = el('label', null, text);
@@ -686,7 +694,7 @@ document.getElementById('reset').addEventListener('click', function(){
 
 /* ---------- method tables ---------- */
 var by = document.getElementById('byn');
-MODEL.metrics.byn.forEach(function(r){
+BYN.forEach(function(r){
   var tr = document.createElement('tr'); tr.innerHTML = '<td>' + (r.n === 0 ? 'None' : r.n) + '</td><td class="num">' + Math.round(r.acc * 100) + '%</td>'; by.appendChild(tr);
 });
 var cal = document.getElementById('cal');
