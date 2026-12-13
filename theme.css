@@ -140,3 +140,18 @@ body .catrow .hero2-pills{ margin:0 auto; max-width:1120px; flex-wrap:wrap; just
   border-top:1.5px solid var(--ink); border-bottom:1px solid var(--rule-soft); padding:18px 0; -webkit-mask-image:none; mask-image:none; }
 body .catrow .hero2-pill{ font-size:15px; }
 @media (max-width:760px){ body .catrow{ padding:0 16px 24px; } body .catrow .hero2-pills{ justify-content:flex-start; gap:10px 20px; } }
+
+/* ---- no text over the bus: the heading stays for screen readers and search engines only ---- */
+body .hero2-sr{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:520px){
+  body nav[aria-label="Site header"] .nav-right{ gap:9px; }
+  body nav[aria-label="Site header"] .nav-link{ margin-left:0; margin-right:0; font-size:12.5px; }
+  body nav[aria-label="Site header"] #navAbout{ display:none; }   /* still in Index and the footer */
+  body nav[aria-label="Site header"] .nav-inner{ padding-left:14px; padding-right:10px; }
+  body nav[aria-label="Site header"].search-open #navBuses{ display:none; }
+}
+@media (max-width:380px){
+  body nav[aria-label="Site header"] .nav-right{ gap:9px; }
+  body nav[aria-label="Site header"] .nav-link{ font-size:12px; }
+  body nav[aria-label="Site header"] .nav-inner{ padding-left:12px; padding-right:8px; }
+}
