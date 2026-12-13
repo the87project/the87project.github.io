@@ -68,9 +68,13 @@ a{color:inherit;}
 
 /* hero */
 .hero{padding:48px 0 34px; border-bottom:1px solid var(--ink);}
-.route-tag{display:inline-flex; align-items:center; gap:10px; margin-bottom:18px; font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);}
-.route-tag i{display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent);}
-.hero h1{font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(26px,4.2vw,44px); line-height:1.1; letter-spacing:-.02em; max-width:880px;}
+/* the page name carries the hero, the way a section title does on the index;
+   the question below it reads as the subhead */
+/* the page name carries the hero, the way a section title does on the index;
+   the question below it reads as the subhead */
+.route-tag{display:inline-flex; align-items:center; gap:16px; margin-bottom:12px; font-weight:700; font-size:clamp(23px,3.4vw,36px); line-height:1.1; letter-spacing:.05em; text-transform:uppercase; color:var(--accent);}
+.route-tag i{display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--accent); flex:none;}
+.hero h1{font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(20px,2.1vw,24px); line-height:1.25; letter-spacing:-.01em; max-width:760px; color:var(--ink-soft);}
 .hero h1 span{color:var(--ink-soft); font-weight:600;}
 .lede{margin-top:22px; max-width:720px; font-size:17px; line-height:1.65; color:var(--text-warm);}
 .credit{margin-top:18px; font-size:13.5px; color:var(--slate); max-width:720px;}
