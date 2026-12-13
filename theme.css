@@ -1,0 +1,142 @@
+/* The 87, one look: stone, navy, one red. Space Grotesk says it, Inter explains it.
+   Lines instead of boxes. Loaded last on every page. */
+@font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:300 700; font-display:swap; src:url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap; src:url('fonts/inter-latin-wght-normal.woff2') format('woff2');}
+
+:root{ --head:'Space Grotesk',system-ui,sans-serif; --text:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'Inter',system-ui,sans-serif; --rule-soft:rgba(20,28,68,.18); }
+:root[data-theme="dark"]{ --rule-soft:rgba(236,235,229,.2); }
+:root:not([data-theme="dark"]){
+  --bg:#D9D9D0; --paper:#D9D9D0; --panel:#E2E2DA; --card:#E2E2DA; --hover-tint:#CFCFC5; --soft:#3A4166; --red:#C8102E;
+  --ink:#141C44; --ink-soft:#3A4166; --slate:#4F5577; --text-warm:#2A2F4A;
+  --accent:#C8102E; --on-accent:#FFFFFF; --line:#141C44; --line-soft:rgba(20,28,68,.18); --rule:rgba(20,28,68,.18); }
+
+/* ---- type ---- */
+body, body *, body *::before, body *::after{ font-family:var(--text) !important; text-transform:none !important; }
+body h1, body h2, body h3, body h4, body .brand, body .brand *, body .wk-head b, body .sig, body .legend b,
+body .busnow, body .res-head .t, body .rrow .n, body .chip-nums, body .stat-num, body .stat b, body .num-big,
+body .final h3, body .method h2{ font-family:var(--head) !important; font-weight:600 !important; letter-spacing:-.02em; }
+body .nav-link, body .nav-note, body .tab, body .sortbtn, body .sortbar-label, body .act-btn, body .react-btn,
+body .cmp-btn, body .pill, body .hint, body .stops, body .wk-meta, body .chip, body .chip-label, body .bar-back,
+body .bar-note, body .lbl, body .clr, body .qn, body .grp, body th, body button{ letter-spacing:0 !important; }
+
+/* ---- controls: words with a line under them, the way the hero does it ---- */
+body .tab, body .sortbtn, body .act-btn, body .react-btn, body .cmp-btn{
+  background:transparent !important; border:0 !important; border-bottom:2px solid transparent !important;
+  border-radius:0 !important; box-shadow:none !important; color:var(--ink-soft) !important;
+  padding:6px 0 !important; font-size:14px !important; font-weight:500 !important; }
+body .act-btn, body .react-btn, body .cmp-btn{ border-bottom-color:var(--rule-soft) !important; }
+body .tab:hover, body .sortbtn:hover, body .act-btn:hover, body .react-btn:hover, body .cmp-btn:hover{
+  color:var(--ink) !important; border-bottom-color:var(--ink) !important; }
+body .tab.active, body .sortbtn.active, body .react-btn.picked{ color:var(--ink) !important; border-bottom-color:var(--accent) !important; }
+body .tab::before{ display:none; }
+body .sidebar-box{ column-gap:20px !important; row-gap:2px !important; }
+@media (min-width:761px){ body .sidebar-box{ align-items:flex-start; } body .tab{ width:auto !important; } }
+body .pill{ border:0 !important; padding:0 !important; margin-right:8px; font-size:13px !important; color:var(--slate) !important; background:transparent !important; }
+body .pill-est{ color:var(--accent) !important; }
+
+/* ---- bar at the top: flat, part of the page ---- */
+body nav[aria-label="Site header"].scrolled .nav-inner{ max-width:none; margin:0; height:52px; border-radius:0; border:0;
+  border-bottom:1px solid var(--rule-soft); background:var(--bg) !important; box-shadow:none !important; padding:0 24px; }
+body .brand{ font-size:19px; }
+body .theme-toggle, body .nav-search{ border-color:transparent !important; }
+body .nav-menu{ background:var(--bg); border-color:var(--rule-soft); box-shadow:none; }
+body .nav-menu a{ border-color:var(--rule-soft) !important; }
+body .nav-menu a:hover, body .nav-menu a:focus-visible{ background:var(--hover-tint); color:var(--accent); }
+
+/* ---- where you sit: no card, just the invitation between two lines ---- */
+body .promo{ padding-left:24px; padding-right:24px; }
+body .promo-card{ background:transparent !important; border-radius:0; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--rule-soft); padding:36px 0; }
+body .promo-card h2{ color:var(--ink); }
+body .promo-card p{ color:var(--ink-soft); }
+body .promo-cta, body .promo-cta:hover{ background:transparent; color:var(--accent); padding:6px 0; border-radius:0; border-bottom:2px solid var(--accent); font-weight:600 !important; }
+
+/* ---- lists and lines ---- */
+body .wk, body .stops, body .wk-grid, body .wk-card{ border-color:var(--rule-soft) !important; }
+body .wk-card:hover, body .wk-card:focus-visible{ background:var(--hover-tint); color:var(--ink); }
+body .wk-card:hover .wk-meta, body .wk-card:focus-visible .wk-meta{ color:var(--slate); opacity:1; }
+body .wk-card:hover .wk-bar, body .wk-card:focus-visible .wk-bar{ border-color:transparent; }
+body .wk-bar{ border:0; height:8px; }
+body .wk-meta, body .hint{ font-size:12.5px; }
+body .entry, body .entry-head, body .footer-links a, body footer, body .about-inner h2.method-title{ border-color:var(--rule-soft) !important; }
+body .entry.open{ background:var(--panel); }
+body .footer-links{ font-size:14px; }
+body .moquette{ display:none; }
+
+/* ---- compare tray: stone like everything else ---- */
+body #tray{ background:var(--bg) !important; color:var(--ink) !important; border-top:1.5px solid var(--ink); box-shadow:none; }
+body #tray *{ color:var(--ink); }
+body .tray-slot{ border:0; border-bottom:1px solid var(--rule-soft); border-radius:0; }
+body .tray-slot .k{ color:var(--on-accent); }
+body .tray-slot.empty .k{ border-color:var(--slate); color:var(--slate); }
+
+/* ---- where you sit page ---- */
+body .q, body .wiz, body .notadvice, body .final, body .res, body .opt, body .nav-btn{ border-radius:0 !important; }
+
+/* ---- the home screen: words in a thin band at the top, street below ---- */
+body .hero2{ padding-top:56px !important; }
+body .hero2-overlay{ display:none !important; }
+body .hero2-inner > .hero2-panel:not(.hero2-panel-wide){ display:block !important; padding:0; }
+body .hero2-inner{ max-width:none; padding:0 24px; }
+body .hero2-top{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 24px; }
+body .hero2 h1{ max-width:none; font-size:clamp(17px,1.9vw,24px) !important; line-height:1.2; margin:0; }
+body .hero2-search{ margin:0; flex:0 1 320px; min-width:190px; }
+body .hero2-search input{ padding:4px 0; }
+body .hero2-search button{ padding:4px 0 !important; }
+body .hero2-pills{ margin:8px 0 0; flex-wrap:nowrap; overflow-x:auto; width:auto; max-width:none; gap:18px; scrollbar-width:none; }
+body .hero2 .hero2-art{ --lift:6vw; }
+@media (min-width:960px){ body .hero2 .hero2-art{ --lift:2vw; } }
+@media (max-width:760px){
+  body .hero2{ padding:56px 16px 24px !important; }
+  body .hero2-inner{ padding:0; }
+}
+
+body .promo-cta, body .promo-cta:hover{ align-self:flex-start; }
+body .stat-row b, body .stat .n, body .stats b, body [class*="stat"] > b, body [class*="stat"] [class*="num"]{ font-family:var(--head) !important; font-weight:600 !important; letter-spacing:-.02em; }
+/* a soft edge says the categories carry on */
+@media (max-width:760px){ body .hero2-pills{ gap:15px; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); } }
+
+body .stat, body .stat *:first-child, body .card-num{ font-family:var(--head) !important; font-weight:600 !important; letter-spacing:-.02em; }
+body .footer-note{ max-width:760px; margin-left:auto; margin-right:auto; font-size:13px; line-height:1.7; color:var(--slate); }
+
+body .plan-toggle, body .ride-top button{ background:transparent !important; border:0 !important; border-bottom:2px solid var(--rule-soft) !important; border-radius:0 !important; padding:6px 0 !important; color:var(--ink) !important; font-size:13px !important; }
+body .plan-toggle:hover, body .ride-top button:hover{ border-bottom-color:var(--ink) !important; }
+
+/* ---- page not found ---- */
+body .band{ background:transparent; color:var(--ink); font-family:var(--head) !important; font-weight:600; border-bottom:1px solid var(--rule-soft); }
+body .big{ font-family:var(--head) !important; font-weight:600; color:var(--accent); }
+body a.btn{ background:transparent; color:var(--accent); border-radius:0; padding:6px 0; border-bottom:2px solid var(--accent); }
+
+/* ---- search: an icon in the menu, always there ---- */
+body nav[aria-label="Site header"] .nav-search{ display:flex; }
+body .hero2{ padding-top:50px !important; }
+@media (min-width:1100px){
+  body .hero2-top{ display:block; }
+  body .hero2-inner > .hero2-panel:not(.hero2-panel-wide){ display:flex !important; align-items:baseline; flex-wrap:wrap; gap:6px 40px; }
+  body .hero2-pills{ margin:0; }
+}
+@media (max-width:760px){ body .hero2{ padding-top:49px !important; } }
+body .search-suggest{ border-radius:0; box-shadow:none; border:0; border-bottom:1.5px solid var(--ink); background:var(--bg); }
+body .search-suggest button{ border-radius:0 !important; border-width:0 0 1px !important; background:transparent; }
+body .nav-link{ white-space:nowrap; }
+
+/* ---- "Where you sit" stays in the bar at every width and every scroll position ---- */
+body nav[aria-label="Site header"] #navQuiz{ display:inline-block !important; }
+@media (max-width:760px){ body nav[aria-label="Site header"].search-open #navQuiz{ display:none !important; } }
+@media (max-width:430px){
+  body nav[aria-label="Site header"] .nav-right{ gap:10px; }
+  body nav[aria-label="Site header"] .nav-link{ margin-left:0; margin-right:0; font-size:12.5px; }
+  body nav[aria-label="Site header"] #navAbout{ display:none; }   /* still in Index and the footer */
+  body nav[aria-label="Site header"] .nav-inner{ padding-left:14px; padding-right:10px; }
+}
+body nav[aria-label="Site header"].scrolled .nav-inner{ transform:none !important; opacity:1 !important; pointer-events:auto !important; }
+
+/* ---- "Where do you sit?" under the headline; the categories below the street ---- */
+body .hero2-sit{ margin:4px 0 0; font-family:var(--head) !important; font-weight:600; font-size:clamp(15px,1.4vw,18px); color:var(--ink); }
+body .hero2-sit a{ margin-left:10px; color:var(--accent); text-decoration:none; border-bottom:2px solid var(--accent); white-space:nowrap; font-size:.9em; }
+@media (min-width:1100px){ body .hero2-sit{ margin:0; } }
+body .catrow{ padding:0 24px 32px; }
+body .catrow .hero2-pills{ margin:0 auto; max-width:1120px; flex-wrap:wrap; justify-content:center; overflow:visible; gap:8px 26px;
+  border-top:1.5px solid var(--ink); border-bottom:1px solid var(--rule-soft); padding:18px 0; -webkit-mask-image:none; mask-image:none; }
+body .catrow .hero2-pill{ font-size:15px; }
+@media (max-width:760px){ body .catrow{ padding:0 16px 24px; } body .catrow .hero2-pills{ justify-content:flex-start; gap:10px 20px; } }
