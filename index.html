@@ -1004,8 +1004,12 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
 .hero2-pill{ cursor:pointer; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:9px 19px; font-family:'Archivo',sans-serif; font-weight:600; font-size:14.5px; line-height:1; }
 .hero2-pill:hover{ background:#fff; color:var(--navy); border-color:#fff; }
 
-.hero2-bus{ margin:34px auto 0; max-width:820px; }
-.hero2-bus .room{ width:100%; height:auto; display:block; }
+.hero2-view{ display:block; margin:26px auto 0; cursor:pointer; background:transparent; color:var(--ink); border:1px solid var(--line-soft); border-radius:999px; padding:8px 18px; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; }
+.hero2-view:hover{ border-color:var(--ink); }
+.hero2-bus{ margin:18px auto 0; max-width:900px; }
+.hero2-bus .room,
+/* .plan is laid out by the entry's own rules, so give it a size of its own here */
+.hero2-bus .plan{ width:100%; height:auto; display:block; max-height:none; }
 .hero2-cap{ margin:12px 0 0; font-size:13.5px; color:rgba(255,255,255,.72); }
 
 /* the quiz promo, sitting on the page background below the hero */
@@ -5029,7 +5033,29 @@ openFromHash();
     var e = ENTRIES.filter(function(x){ return x.cat === 'votingintention' && x.groups && x.groups.length; })[0];
     if(e){
       try{
-        host.innerHTML = roomSvg(e.groups, 87, false).svg;
+        /* the plan reads as a diagram where the side view reads as an illustration,
+           so the hero opens on the plan and the side view is one click away */
+        var side = roomSvg(e.groups, 87, false);
+        var plan = (typeof planSvg === 'function')
+          ? planSvg(e.groups, side.counts, side.lists, 87).svg || planSvg(e.groups, side.counts, side.lists, 87)
+          : null;
+        var showingPlan = !!plan;
+        function paint(){
+          host.innerHTML = showingPlan ? plan : side.svg;
+          /* planSvg ships the plan hidden, for the toggle inside an entry */
+          var el = host.querySelector('svg'); if(el) el.removeAttribute('hidden');
+        }
+        paint();
+        if(plan){
+          var t = document.createElement('button');
+          t.type = 'button'; t.className = 'hero2-view';
+          t.textContent = 'Side view';
+          t.addEventListener('click', function(){
+            showingPlan = !showingPlan; paint();
+            t.textContent = showingPlan ? 'Side view' : "Bird's-eye view";
+          });
+          host.parentNode.insertBefore(t, host);
+        }
         var who = '', when = '';
         if(e.source){
           var head = String(e.source).split('(')[0];
