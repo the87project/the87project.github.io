@@ -1088,7 +1088,7 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
   .promo-cta{ width:100%; text-align:center; }
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#entries">Skip to the polls</a>
@@ -4642,27 +4642,12 @@ openFromHash();
   const setSearchExpanded = on => { const b = document.getElementById('navSearch'); if(b) b.setAttribute('aria-expanded', String(on)); };
   const setScrolled = () => {
     if(!navEl) return;
+    /* the bar does not react to scrolling at all: it used to tuck away on the
+       way down and open its search box on the way up, so the banner changed
+       shape as you read. nav-peek stays on, which is what keeps it in place. */
     const y = window.scrollY || 0, scrolled = y > 260;
     navEl.classList.toggle('scrolled', scrolled);
-    const inp = document.getElementById('searchInput');
-    const searchBusy = !!(inp && (inp.value || document.activeElement === inp));   // never interrupt a live search
-    if(!scrolled){
-      navEl.classList.remove('nav-peek');
-      if(!searchBusy){ navEl.classList.remove('search-open'); setSearchExpanded(false); }
-    } else if(!navWasScrolled){
-      navEl.classList.add('nav-peek');
-    } else if(searchBusy){
-      navEl.classList.add('nav-peek');
-    } else {
-      const delta = y - navLastY;
-      if(delta < -4){                     // scrolling up anywhere on the page opens the search bar
-        navEl.classList.add('nav-peek', 'search-open');
-        setSearchExpanded(true);
-      } else if(delta > 4){               // scrolling down tucks it back to the icon
-        navEl.classList.remove('nav-peek', 'search-open');
-        setSearchExpanded(false);
-      }
-    }
+    navEl.classList.add('nav-peek');
     navWasScrolled = scrolled;
     navLastY = y;
   };

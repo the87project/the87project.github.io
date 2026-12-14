@@ -223,3 +223,19 @@ body nav[aria-label="Site header"].scrolled .nav-link{ display:block !important;
 body nav[aria-label="Site header"].scrolled .nav-right{ gap:8px !important; }
 /* the index should still open once you are past the top */
 body nav[aria-label="Site header"].scrolled .nav-menu:not([hidden]){ display:grid !important; }
+
+/* ---- the bar stays put ---- */
+/* belt and braces for the rule above: whatever the nav-peek class is doing,
+   the bar is never translated away or faded out */
+body nav[aria-label="Site header"] .nav-inner,
+body nav[aria-label="Site header"].scrolled .nav-inner,
+body nav[aria-label="Site header"].scrolled:not(.nav-peek) .nav-inner{
+  transform:none !important; opacity:1 !important; pointer-events:auto !important;
+}
+
+/* ---- the jump strip sits under the bar, not on top of it ---- */
+/* .stops is sticky at top:0 with the same z-index as the nav and comes later
+   in the document, so it painted straight over the bar: scrolling down looked
+   like the banner changing when it was a second bar covering the first */
+body nav[aria-label="Site header"]{ z-index:60 !important; }
+body .stops{ top:64px !important; z-index:30 !important; }
