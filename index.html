@@ -1030,6 +1030,10 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
    crescent is the one facing the bus. Night only. */
 .hero2-moon{ display:none; }
 :root[data-theme="dark"] .hero2-moon{ display:block; }
+/* the stage crops what leaves it, and on a narrow screen the scene rides high
+   enough that the moon's top goes over the edge: at 390 it lost everything but
+   a sliver. Nudged back down and in, in scene units. */
+@media (max-width:700px){ .hero2-moon{ transform:translate(55px,165px); } }
 /* beside the headline the whole road sits a little lower, clear of the type */
 @media (min-width:960px){
   .hero2-stage .hero2-art{ --lift:8vw; }
@@ -1131,11 +1135,11 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
   <figure class="hero2-art">
 <svg class="hero2-scene" viewBox="920 220 1050 850" role="img" aria-label="A London double-decker with empty seats at a bus stop. A queue of people faces the front door, waiting to board.">
 <g class="hero2-moon" aria-hidden="true">
-  <mask id="hero2MoonCut" maskUnits="userSpaceOnUse" x="746" y="-175" width="168" height="168">
-    <circle cx="830.4" cy="-90.7" r="80" fill="#fff"/>
-    <circle cx="801.1" cy="-135.3" r="80" fill="#000"/>
+  <mask id="hero2MoonCut" maskUnits="userSpaceOnUse" x="581" y="-175" width="168" height="168">
+    <circle cx="665.0" cy="-91.0" r="80" fill="#fff"/>
+    <circle cx="635.8" cy="-135.6" r="80" fill="#000"/>
   </mask>
-  <circle cx="830.4" cy="-90.7" r="80" fill="var(--moon, #EFDCA0)" mask="url(#hero2MoonCut)"/>
+  <circle cx="665.0" cy="-91.0" r="80" fill="var(--moon, #EFDCA0)" mask="url(#hero2MoonCut)"/>
 </g>
 <g class="hero2-road"><polygon points="-7000,5282 9000,-3926 9000,-3911 -7000,5297" fill="#ECEDE7"/><polygon points="-7000,5297 9000,-3911 9000,-3898 -7000,5310" fill="#B9BCBA"/><polygon points="-7000,5310 9000,-3898 9000,-3668 -7000,5540" fill="#84898D"/></g>
 
