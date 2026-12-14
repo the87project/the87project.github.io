@@ -155,3 +155,49 @@ body .hero2-sr{ position:absolute; width:1px; height:1px; margin:-1px; padding:0
   body nav[aria-label="Site header"] .nav-link{ font-size:12px; }
   body nav[aria-label="Site header"] .nav-inner{ padding-left:12px; padding-right:8px; }
 }
+
+/* ---- one clicking experience ---- */
+/* every control had the same hover idea but its own timing, and several used
+   transition:all, so a press felt different depending on what you pressed */
+body .nav-link, body .nav-menu-btn, body .nav-search, body .theme-toggle, body .brand,
+body .tab, body .sortbtn, body .act-btn, body .react-btn, body .cmp-btn, body .plan-toggle,
+body .hero2-pill, body .wk-card, body .skip-link, body .chip, body .clr, body .nav-menu a,
+body .entry-head{
+  transition:color .16s ease, background-color .16s ease, border-color .16s ease, opacity .16s ease !important;
+}
+/* a press should be felt, not only seen */
+body .nav-link:active, body .nav-menu-btn:active, body .nav-search:active,
+body .theme-toggle:active, body .tab:active, body .sortbtn:active, body .act-btn:active,
+body .react-btn:active, body .cmp-btn:active, body .plan-toggle:active,
+body .hero2-pill:active, body .chip:not([disabled]):active, body .clr:active{
+  transform:translateY(1px);
+}
+/* one focus ring, instead of per-component outlines and, in places, none */
+body a:focus-visible, body button:focus-visible, body [role="button"]:focus-visible,
+body summary:focus-visible, body input:focus-visible, body select:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px; border-radius:3px;
+}
+body button[disabled], body button[aria-disabled="true"]{ cursor:default; }
+body button[disabled]:active{ transform:none; }
+
+/* ---- the bar at rest: solid, not floating over the artwork ---- */
+body nav[aria-label="Site header"]:not(.scrolled){
+  position:sticky; top:0; left:auto; right:auto; z-index:40;
+  background:var(--bg); border-bottom:1px solid var(--rule-soft);
+}
+
+/* ---- the index as a quiet popup ---- */
+/* it was a full-bleed slab pinned to the window edge; it is now a panel under
+   the bar, flat like the rest of this sheet rather than a floating card */
+body .nav-menu{
+  left:auto; right:14px; top:calc(100% + 6px);
+  width:min(420px, calc(100vw - 28px));
+  border:1px solid var(--rule-soft); border-radius:10px; overflow:hidden;
+  /* the base sheet asks for four columns full-bleed; in a 420px panel that
+     wraps every label, so the popup is two */
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+}
+body .nav-menu a{ padding:11px 14px; font-size:13.5px; font-weight:500; }
+body .nav-menu a:nth-child(2n){ border-right:0 !important; }
+body .nav-menu a:nth-last-child(-n+2){ border-bottom:0 !important; }
+body .nav-menu a i{ font-size:11px; color:var(--slate); }
