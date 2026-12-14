@@ -201,3 +201,25 @@ body .nav-menu a{ padding:11px 14px; font-size:13.5px; font-weight:500; }
 body .nav-menu a:nth-child(2n){ border-right:0 !important; }
 body .nav-menu a:nth-last-child(-n+2){ border-bottom:0 !important; }
 body .nav-menu a i{ font-size:11px; color:var(--slate); }
+
+/* ---- the bar does not change as you move down the page ---- */
+/* it used to shrink 64px -> 52px, hand its solid background from the nav to
+   the inner, drop its hairline and hide all but one link, so the same bar read
+   as two different bars depending on where you were */
+body nav[aria-label="Site header"].scrolled{
+  background:var(--bg) !important;
+  border-bottom:1px solid var(--rule-soft) !important;
+  pointer-events:auto !important;
+}
+body nav[aria-label="Site header"].scrolled .nav-inner{
+  /* 100%, not 64px: the nav's content box is 63px once its hairline is
+     counted, so a fixed value leaves a 1px jump on scroll */
+  height:100% !important; max-width:none !important; margin:0 !important;
+  padding:0 24px !important; background:transparent !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  backdrop-filter:none !important; justify-content:space-between !important;
+}
+body nav[aria-label="Site header"].scrolled .nav-link{ display:block !important; }
+body nav[aria-label="Site header"].scrolled .nav-right{ gap:8px !important; }
+/* the index should still open once you are past the top */
+body nav[aria-label="Site header"].scrolled .nav-menu:not([hidden]){ display:grid !important; }
