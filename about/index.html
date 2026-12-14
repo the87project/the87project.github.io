@@ -42,6 +42,10 @@
    rather than sitting at the bottom of the polls */
 .about-page{ max-width:1180px; margin:0 auto; padding:0 24px; }
 .about-page .about-section{ padding:34px 0 64px; }
+/* the bar is 64px and sits over the page, so an anchor landed underneath it
+   and the heading you jumped to was the one thing you could not read */
+.about-page :target,
+#about, #methodology, #who, #our-buses{ scroll-margin-top:84px; }
 </style>
 </head>
 <body>
@@ -152,6 +156,27 @@ window.THE87_HOME = '../';
   });
 })();
 buildFleet();
+</script>
+
+<script>
+/* About and Our buses are both on this page, so which one is red depends on
+   where you have scrolled. Our buses runs from its heading to the end of the
+   section; About has it the rest of the time. */
+(function(){
+  var buses = document.getElementById('our-buses');
+  var linkBuses = document.querySelector('.nav-link[href="#our-buses"]');
+  var linkAbout = document.querySelector('.nav-link[href="./"]');
+  if(!buses || !linkBuses || !linkAbout) return;
+  function mark(){
+    var r = buses.getBoundingClientRect();
+    var onBuses = r.top <= window.innerHeight * 0.4;
+    (onBuses ? linkBuses : linkAbout).setAttribute('aria-current', onBuses ? 'true' : 'page');
+    (onBuses ? linkAbout : linkBuses).removeAttribute('aria-current');
+  }
+  mark();
+  window.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('resize', mark, {passive:true});
+})();
 </script>
 </body>
 </html>
