@@ -1,2 +1,11 @@
 .DS_Store
 Superceded/
+
+# Working material, not the site. This repo is published as a public site,
+# so anything here would go up with it: Claude outputs holds drafts and
+# correspondence, _claude-backup holds old copies of the pages.
+Claude outputs/
+_claude-backup/
+*.diff
+*.patch
+.claude/
