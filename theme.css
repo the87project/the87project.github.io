@@ -252,3 +252,11 @@ body .stops{ top:64px !important; z-index:30 !important; }
 }
 /* the section you are in, in red */
 body nav[aria-label="Site header"] .nav-link[aria-current]{ color:var(--accent) !important; }
+
+/* ---- the h1 is the site's name on the page now, not a small line ---- */
+/* the rule above caps every .hero2 h1 at 24px, which was right when the
+   heading was a quiet line above the bus. The title has to carry the page. */
+body .hero2 h1.hero2-title{
+  font-size:clamp(30px,5vw,52px) !important;
+  line-height:1.04; letter-spacing:-0.025em; max-width:none; margin:0;
+}

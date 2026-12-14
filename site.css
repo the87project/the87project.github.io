@@ -999,7 +999,19 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
   .hero2-stage .hero2-art{ --lift:8vw; }
 }
 
+/* the name and the line under it, above the bus. They sit in normal flow
+   rather than in .hero2-overlay, which theme.css switches off outright. */
 .hero2-overlay{ display:none; }
+.hero2-head{ max-width:1180px; margin:0 auto; padding:26px 24px 0; }
+.hero2-title{
+  margin:0; font-family:var(--head,'Space Grotesk'),system-ui,sans-serif;
+  font-weight:600; letter-spacing:-0.025em; line-height:1.04;
+  font-size:clamp(30px,5.2vw,52px); color:var(--ink);
+}
+.hero2-tag{
+  margin:10px 0 0; max-width:30ch;
+  font-size:clamp(14px,1.5vw,17px); line-height:1.45; color:var(--ink-soft);
+}
 /* on a wide screen the block moves into the empty left of the illustration */
 @media (min-width:960px){
   .hero2{ padding-bottom:0; }
