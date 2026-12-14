@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About The 87 — why 87 people, and how the buses are drawn</title>
+<meta name="theme-color" content="#D9D8D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="The 87">
+<meta name="description" content="Why a poll is drawn as 87 people on a London double-decker, how the seats are worked out, who made The 87, and the whole fleet of polls so far.">
+<link rel="canonical" href="https://the87project.com/about/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The 87 Project">
+<meta property="og:title" content="About The 87 — why 87 people, and how the buses are drawn">
+<meta property="og:description" content="Why a poll is drawn as 87 people on a London double-decker, how the seats are worked out, who made The 87, and the whole fleet of polls so far.">
+<meta property="og:url" content="https://the87project.com/about/">
+<meta property="og:image" content="https://the87project.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('the87-theme');
+    if(!t){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+  }catch(e){}
+  try{
+    if('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){ document.documentElement.classList.add('motion'); }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../site.css?v=2">
+<link rel="stylesheet" href="../theme.css?v=6">
+<style>
+/* this page is the About section on its own, so it owns the top of the page
+   rather than sitting at the bottom of the polls */
+.about-page{ max-width:1180px; margin:0 auto; padding:0 24px; }
+.about-page .about-section{ padding:34px 0 64px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#about">Skip to the content</a>
+
+<nav aria-label="Site header">
+  <div class="nav-inner">
+    <a class="brand" href="../">The <span class="brand-87">87</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="../">All polls</a>
+      <a class="nav-link" href="../where-you-sit/">Find my seat</a>
+      <a class="nav-link" href="#our-buses">Our buses</a>
+      <a class="nav-link" href="./" aria-current="page">About</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="about-page">
+<section id="about" class="about-section">
+  <div class="about-inner">
+    <span class="entry-meta">About this project</span>
+    <h2>Why 87 people?</h2>
+    <p>Human beings aren't wired to understand large-scale statistics. In psychology, &ldquo;innumeracy&rdquo; and &ldquo;psychic numbing&rdquo; describe our evolutionary inability to emotionally register what numbers like &ldquo;4%&rdquo; or &ldquo;47%&rdquo; actually represent when applied to millions of citizens.</p>
+    <p>When a poll says 4% of the country holds a view, it feels negligible. But when you map that to a standard British double-decker bus, that 4% represents over three seats. Imagine getting onto your morning commute and seeing three real people sitting right at the front, passionately holding that exact view &mdash; suddenly, the statistic becomes a social reality you can picture.</p>
+    <p>Furthermore, 87 is a mathematically stubborn number. Unlike 100, it doesn't cleanly divide into neat, round intervals. This is a deliberate feature: because your brain cannot effortlessly convert 87 back into a clinical percentage, it forces you to look at the visual data for what it truly represents &mdash; an indivisible group of human beings sharing a single space.</p>
+
+    <h2 id="methodology" class="method-title">The methodology, briefly</h2>
+    <p>Every entry starts as a set of percentages from a single poll. Each percentage is multiplied by 87 to give that group's exact share of the bus, which is almost never a whole number: 4% is 3.48 passengers. Every group first gets the whole seats it has earned (3 in that example). The seats still unassigned are then handed out one at a time to the groups with the largest fractions left over, until the bus holds exactly 87 people. This is the &ldquo;largest remainder&rdquo; method. It does not favour the biggest group; a spare seat goes to whichever group was closest to earning one.</p>
+    <p>Nothing is rounded up to make a group visible. A group only has a seat if its share earns one, so a very small group can have none: 0.1% of respondents is a tenth of one passenger, and drawing it as a whole person would overstate it more than tenfold. Its percentage is still printed in the entry.</p>
+    <p><strong>Why the percentages don't always add up to 100.</strong> Pollsters round each figure to a whole number, so a published set can sum to 99 or 101. The figures are always shown as published. Where they don't sum to exactly 100, each group's share is scaled by the total so the bus still seats exactly 87 people. Where a poll doesn't print its &ldquo;don't know&rdquo; share, the entry says so and shows the remainder as a separate group.</p>
+    <p><strong>Where the tables give more than a percentage.</strong> Published percentages are rounded to whole numbers before anyone outside the polling company sees them, and on a smaller subgroup that rounding is sometimes enough to move a passenger from one group to another. Where a source publishes the underlying respondent counts as well, the seats are worked out from those counts instead, using the same method described above. The percentages shown in the entry are still the ones the pollster published.</p>
+    <p><strong>Buses you can re-sort.</strong> A few entries carry more than one cut of the same question, with buttons above the bus to switch between them &mdash; by age, say, or by the class people say they belong to. It is the same 87 seats and the same 87 people each time, in the same places, with only the groups they fall into changing. Each cut names the number of respondents it rests on, which is smaller than the full sample and so carries a wider margin of error.</p>
+    <p><strong>Polls and official statistics.</strong> Most buses are opinion polls: a sample of people asked a question. Some are not. A few are counts of who actually holds a role or was admitted somewhere, such as the share of MPs who are women or who went to private school. Those come from official releases and published research, and the source line says which kind each one is. They are drawn the same way, but they describe a group of people rather than what people think.</p>
+    <p><strong>Estimates.</strong> Where no official count exists and the figure rests on a published estimate or a think tank's own tally, the entry carries an <em>Estimate</em> tag, and its commentary explains how the number was reached and how firm it is.</p>
+    <p><strong>Corrections.</strong> If a figure looks wrong, or a source has been updated, please say so: use <em>Report a correction</em> in the footer, or email <a href="mailto:support@the87project.com">support@the87project.com</a>. Fixes are made to the entry itself, and a note is added to its commentary when the change is more than a typo.</p>
+    <p>Where a poll reports a &ldquo;don't know&rdquo;, &ldquo;unsure&rdquo;, or &ldquo;undecided&rdquo; share, those passengers are drawn as flat, translucent grey figures and seated at the back of each deck &mdash; visually distinct, but still counted and still on the bus. Hiding or excluding undecided respondents would flatter the size of the &ldquo;real&rdquo; majority; The 87 keeps them in view instead.</p>
+    <p>Every figure on this site comes from a named, publicly available poll, official statistical release or published research, drawn mainly from a short list of recognised sources:</p>
+    <ul class="method-list">
+      <li>YouGov</li>
+      <li>Ipsos</li>
+      <li>More in Common</li>
+      <li>The Office for National Statistics (ONS)</li>
+      <li>GOV.UK statistical releases</li>
+      <li>House of Commons Library briefings</li>
+      <li>Sutton Trust, the Parker Review, British Future and other published research</li>
+    </ul>
+    <p>Each entry links directly to its original source. Nothing on this site is modelled or invented by us. A few entries rest on published estimates rather than an official count (for example, how many MPs are Black or from working-class jobs, where no official record exists) and each of those says so in its commentary and source line. If a well-sourced, reasonably recent figure for a question can't be found, the entry simply doesn't get made.</p>
+    <p>Polls are not perfectly interchangeable. Different pollsters use different panels, question wording, and fieldwork dates, so figures from two different organisations on a related topic &mdash; most visibly in the Cabinet section, which mixes YouGov and Ipsos favourability data &mdash; should be read as two separate snapshots rather than one continuous trend. Where it materially affects how a result should be read, the entry's own analysis says so explicitly.</p>
+    <p>New entries are added as new, well-sourced UK polling becomes available, with the most recent questions and Society-category entries prioritised nearer the top of the feed so the newest thinking is the first thing you see. There's no fixed publishing schedule &mdash; this is an independent, personal project, updated as time and good data allow.</p>
+
+    <h2 id="who" class="method-title">Who made this</h2>
+    <p>The 87 Project is a personal project by Anna Glynn-Henley, built to make opinion polling and official statistics easier to picture. It isn't affiliated with any employer, political party or pollster, and every figure links to the source it came from. Spotted a mistake, or just want to say hello? Email <a href="mailto:support@the87project.com">support@the87project.com</a>.</p>
+
+    <h2 id="our-buses" class="method-title">Our buses</h2>
+    <p>Every poll on the site so far, one bus per poll, parked by section and colour-coded to match &mdash; the whole fleet at a glance. The traffic on the roads is just for show. Click any parked bus to jump to its section.</p>
+    <div id="fleetLegend" class="fleet-legend"></div>
+    <div id="fleet" class="fleet"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links" role="navigation" aria-label="Footer">
+      <a href="#who">Who made this</a>
+      <a href="./">About</a>
+      <a href="#methodology">Methodology &amp; sources</a>
+      <a href="#our-buses">Our buses</a>
+      <a href="../where-you-sit/">Where you sit: how voters who share your views say they would vote</a>
+      <a href="../survation/">Survation, a popular leader of an unpopular party, visualized</a>
+      <a href="../">All the polls</a>
+      <a href="mailto:support@the87project.com?subject=The%2087%20correction">Report a correction</a>
+      <a href="mailto:support@the87project.com">Contact</a>
+    </div>
+    <strong>About the numbers.</strong> Figures are drawn from publicly reported polling. Each question is redrawn as one full double-decker bus of 87 people, the capacity of a London double-decker.
+  </div>
+  <p class="footer-note">Typefaces: Space Grotesk and Inter, used under the SIL Open Font License.</p>
+</footer>
+
+<script src="../entries.js"></script>
+<script src="../fleet.js"></script>
+<script>
+window.THE87_HOME = '../';
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  if(!toggle) return;
+  var iconSun = toggle.querySelector('.icon-sun');
+  var iconMoon = toggle.querySelector('.icon-moon');
+  function syncIcons(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    iconSun.hidden = !isDark;
+    iconMoon.hidden = isDark;
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  syncIcons();
+  toggle.addEventListener('click', function(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    if(isDark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme','dark'); }
+    try{ localStorage.setItem('the87-theme', root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); }catch(e){}
+    syncIcons();
+  });
+})();
+buildFleet();
+</script>
+</body>
+</html>
