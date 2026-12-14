@@ -722,7 +722,7 @@ const ENTRIES = [
     id: 'voting-swing-2025',
     cat: 'votingintention', catLabel: 'Voting Intention', date: 'Dec 2025',
     question: 'Westminster voting intention: January 2025 → December 2025',
-    video: 'videos/bus-voting-swing.mp4',
+    video: '/videos/bus-voting-swing.mp4',
     statChips: [
       {label:'Labour', color:'#C93B32', before:23, after:16},
       {label:'Conservative', color:'#2E5FB7', before:19, after:15},
