@@ -1025,6 +1025,11 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
   /* pins the middle of the road to the middle of the stage */
   transform:translate(-50%,-40.6%); }
 :root[data-theme="dark"] .hero2-scene{ opacity:.88; }
+/* the moon sits back along the line the shadows run, so it reads as what cast
+   them: they fall away down-right, so it hangs up-left, and the lit edge of the
+   crescent is the one facing the bus. Night only. */
+.hero2-moon{ display:none; }
+:root[data-theme="dark"] .hero2-moon{ display:block; }
 /* beside the headline the whole road sits a little lower, clear of the type */
 @media (min-width:960px){
   .hero2-stage .hero2-art{ --lift:8vw; }
@@ -1125,6 +1130,13 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
 
   <figure class="hero2-art">
 <svg class="hero2-scene" viewBox="920 220 1050 850" role="img" aria-label="A London double-decker with empty seats at a bus stop. A queue of people faces the front door, waiting to board.">
+<g class="hero2-moon" aria-hidden="true">
+  <mask id="hero2MoonCut" maskUnits="userSpaceOnUse" x="746" y="-175" width="168" height="168">
+    <circle cx="830.4" cy="-90.7" r="80" fill="#fff"/>
+    <circle cx="801.1" cy="-135.3" r="80" fill="#000"/>
+  </mask>
+  <circle cx="830.4" cy="-90.7" r="80" fill="var(--moon, #EFDCA0)" mask="url(#hero2MoonCut)"/>
+</g>
 <g class="hero2-road"><polygon points="-7000,5282 9000,-3926 9000,-3911 -7000,5297" fill="#ECEDE7"/><polygon points="-7000,5297 9000,-3911 9000,-3898 -7000,5310" fill="#B9BCBA"/><polygon points="-7000,5310 9000,-3898 9000,-3668 -7000,5540" fill="#84898D"/></g>
 
 <polygon points="1245,1063 1962,654 1986,668 1269,1077" fill="#000" opacity=".08"/><polygon points="1031,917 1748,508 1962,632 1245,1041" fill="#EDEDE6"/><polygon points="1031,917 1245,1041 1245,1062 1031,938" fill="#A4A8AA"/><polygon points="1245,1041 1962,632 1962,653 1245,1062" fill="#7E8386"/>
