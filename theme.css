@@ -126,7 +126,6 @@ body nav[aria-label="Site header"] #navQuiz{ display:inline-block !important; }
 @media (max-width:430px){
   body nav[aria-label="Site header"] .nav-right{ gap:10px; }
   body nav[aria-label="Site header"] .nav-link{ margin-left:0; margin-right:0; font-size:12.5px; }
-  body nav[aria-label="Site header"] #navAbout{ display:none; }   /* still in Index and the footer */
   body nav[aria-label="Site header"] .nav-inner{ padding-left:14px; padding-right:10px; }
 }
 body nav[aria-label="Site header"].scrolled .nav-inner{ transform:none !important; opacity:1 !important; pointer-events:auto !important; }
@@ -146,7 +145,6 @@ body .hero2-sr{ position:absolute; width:1px; height:1px; margin:-1px; padding:0
 @media (max-width:520px){
   body nav[aria-label="Site header"] .nav-right{ gap:9px; }
   body nav[aria-label="Site header"] .nav-link{ margin-left:0; margin-right:0; font-size:12.5px; }
-  body nav[aria-label="Site header"] #navAbout{ display:none; }   /* still in Index and the footer */
   body nav[aria-label="Site header"] .nav-inner{ padding-left:14px; padding-right:10px; }
   body nav[aria-label="Site header"].search-open #navBuses{ display:none; }
 }
@@ -239,3 +237,18 @@ body nav[aria-label="Site header"].scrolled:not(.nav-peek) .nav-inner{
    like the banner changing when it was a second bar covering the first */
 body nav[aria-label="Site header"]{ z-index:60 !important; }
 body .stops{ top:64px !important; z-index:30 !important; }
+
+/* ---- every section is in the bar, wherever you are ---- */
+/* About used to drop out below 520px; the bar is the same set of links at
+   every width now, tightened rather than thinned */
+@media (max-width:520px){
+  body nav[aria-label="Site header"] .nav-link{ font-size:12px; }
+  body nav[aria-label="Site header"] .nav-right{ gap:7px; }
+}
+@media (max-width:430px){
+  body nav[aria-label="Site header"] .nav-link{ font-size:11px; }
+  body nav[aria-label="Site header"] .nav-right{ gap:5px; }
+  body nav[aria-label="Site header"] .nav-inner{ padding-left:10px; padding-right:8px; }
+}
+/* the section you are in, in red */
+body nav[aria-label="Site header"] .nav-link[aria-current]{ color:var(--accent) !important; }

@@ -261,8 +261,46 @@ nav[aria-label="Site header"].scrolled.nav-peek .nav-inner{transform:translateY(
 /* the main site pins the bar to the top of the viewport; without a top value
    position:sticky resolves to top:auto and the bar simply scrolls away */
 nav[aria-label="Site header"]{ position:sticky; top:0; z-index:40; }
+
+/* ---- the quiz is a place you go into ---- */
+/* it used to be a long page you scrolled past; now the page introduces it and
+   the quiz itself takes the window until you leave it */
+.enter-wrap{ margin:22px 0 18px; }
+.enter-cta{
+  cursor:pointer; font-family:var(--head,'Space Grotesk',system-ui,sans-serif);
+  font-size:15px; font-weight:600; letter-spacing:-.01em;
+  color:var(--on-accent); background:var(--accent);
+  border:0; border-radius:8px; padding:12px 20px;
+}
+.enter-cta:hover{ filter:brightness(1.07); }
+
+#quizStage{ display:none; }
+body.quiz-mode{ overflow:hidden; }
+body.quiz-mode #quizStage{
+  display:flex; flex-direction:column;
+  position:fixed; left:0; right:0; top:64px; bottom:0; z-index:35;
+  background:var(--bg);
+}
+.quiz-bar{
+  flex:none; display:flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:10px 24px; border-bottom:1px solid var(--rule-soft,rgba(20,28,68,.18));
+}
+.quiz-bar-t{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--slate); }
+.quiz-exit{
+  cursor:pointer; background:transparent; border:1px solid var(--line-soft);
+  border-radius:7px; padding:6px 13px; font-size:13px; color:var(--ink);
+}
+.quiz-exit:hover{ border-color:var(--accent); color:var(--accent); }
+
+/* the bus holds the top of the stage, the questions take what is left and
+   scroll inside it rather than moving the page */
+body.quiz-mode #quizStage .stick{ position:static !important; top:auto !important; flex:none; }
+body.quiz-mode #quizStage > .wrap{ flex:1 1 auto; min-height:0; overflow-y:auto; padding-bottom:28px; }
+/* the page behind the stage is not part of it */
+body.quiz-mode .hero, body.quiz-mode .method, body.quiz-mode .sitefoot, body.quiz-mode footer{ display:none; }
+body.quiz-mode #quizStage .qs > h2, body.quiz-mode #quizStage .qs > .sub{ display:none; }
 </style>
-<link rel="stylesheet" href="../theme.css?v=5">
+<link rel="stylesheet" href="../theme.css?v=6">
 </head>
 <body>
 
@@ -296,10 +334,16 @@ nav[aria-label="Site header"]{ position:sticky; top:0; z-index:40; }
     <p class="route-tag"><i aria-hidden="true"></i>Where you sit</p>
     <h1>How do people who think like you say they would vote?</h1>
     <p class="lede">Answer as many of the 19 questions as you like, one at a time. You can skip any, go back and change an answer, or stop and see your result whenever you want. Every answer redraws the bus: 87 people in England who answered the way you did, and how they said they would vote in May 2026. Nothing here tells you how to vote, and nothing you tick leaves your device.</p>
+    <p class="enter-wrap"><button type="button" class="enter-cta" id="enterQuiz">See where you sit <span aria-hidden="true">&rarr;</span></button></p>
     <p class="credit">Data: British Election Study Internet Panel, wave 31 (fieldwork 8 May to 3 June 2026). This page is my own work, at <a href="https://the87project.com/">the87project.com</a>; it is not produced or endorsed by the British Election Study.</p>
   </div>
 </section>
 
+<div id="quizStage" aria-labelledby="h-q">
+  <div class="quiz-bar">
+    <span class="quiz-bar-t">Where you sit</span>
+    <button type="button" class="quiz-exit" id="exitQuiz">Close <span aria-hidden="true">&times;</span></button>
+  </div>
 <div class="stick" id="stick" role="region" aria-label="Your result" aria-live="off">
   <div class="wrap">
     <div>
@@ -325,6 +369,7 @@ nav[aria-label="Site header"]{ position:sticky; top:0; z-index:40; }
 
   <div class="notadvice"><b>This is not voting advice.</b> It describes how people who answered like you said they would vote in one survey, in England, in May 2026. Many people who answer similarly vote differently, and a result is not a recommendation or a prediction about you.</div>
 </section>
+</div>
 </div>
 
 <section class="method">
@@ -763,6 +808,44 @@ window.THE87_GOATCOUNTER = '';
   }
   set();
   window.addEventListener('scroll', set, {passive:true});
+})();
+</script>
+
+<script>
+/* enter and leave the quiz. The page keeps its scroll position for the way
+   back, and Escape leaves, because a thing you go into needs a way out. */
+(function(){
+  var body = document.body,
+      stage = document.getElementById('quizStage'),
+      openBtn = document.getElementById('enterQuiz'),
+      closeBtn = document.getElementById('exitQuiz');
+  if(!stage || !openBtn) return;
+  var lastFocus = null, keptY = 0;
+
+  function onKey(e){ if(e.key === 'Escape'){ e.preventDefault(); leave(); } }
+
+  function enter(){
+    keptY = window.scrollY || 0;
+    lastFocus = document.activeElement;
+    body.classList.add('quiz-mode');
+    stage.setAttribute('role', 'dialog');
+    stage.setAttribute('aria-modal', 'true');
+    document.addEventListener('keydown', onKey);
+    var first = stage.querySelector('.wiz button, .wiz input, #exitQuiz');
+    if(first) first.focus({preventScroll:true});
+  }
+
+  function leave(){
+    body.classList.remove('quiz-mode');
+    stage.removeAttribute('role');
+    stage.removeAttribute('aria-modal');
+    document.removeEventListener('keydown', onKey);
+    window.scrollTo(0, keptY);
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+
+  openBtn.addEventListener('click', enter);
+  if(closeBtn) closeBtn.addEventListener('click', leave);
 })();
 </script>
 </body>

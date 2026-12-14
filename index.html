@@ -1088,7 +1088,7 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
   .promo-cta{ width:100%; text-align:center; }
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=6">
 </head>
 <body>
 <a class="skip-link" href="#entries">Skip to the polls</a>
@@ -5176,5 +5176,47 @@ openFromHash();
 })();
 </script>
 
+
+<script>
+/* which section you are in, shown in the bar. Only the two in-page targets can
+   ever be current here; Find my seat belongs to the other page and the Index
+   button opens a menu rather than naming a place. */
+(function(){
+  var map = [['our-buses','navBuses'], ['about','navAbout']];
+  var pairs = map.map(function(m){
+    return { sec: document.getElementById(m[0]), link: document.getElementById(m[1]) };
+  }).filter(function(p){ return p.sec && p.link; });
+  if(!pairs.length) return;
+
+  /* #our-buses is a heading inside #about, not a section of its own, so a
+     plain "is it in view" test matched both and the later one won. A heading
+     runs from itself to the end of the section it sits in, and the match that
+     starts latest -- the more specific one -- is the one shown. */
+  function range(el){
+    var r = el.getBoundingClientRect();
+    /* a heading has a height of its own but names everything under it, so it
+       runs to the end of its section; testing height picked the wrong branch
+       once the About tab was open and the h2 measured ~30px */
+    if(!/^H[1-6]$/.test(el.tagName)) return [r.top, r.bottom];
+    var sec = el.closest('section') || el.parentElement;
+    return [r.top, sec ? sec.getBoundingClientRect().bottom : r.bottom];
+  }
+  function mark(){
+    var best = null, bestStart = -Infinity, mid = window.innerHeight * 0.4;
+    pairs.forEach(function(p){
+      if(!p.sec.getClientRects().length) return;          // the tab is not open
+      var g = range(p.sec);
+      if(g[0] <= mid && g[1] > mid && g[0] > bestStart){ best = p; bestStart = g[0]; }
+    });
+    pairs.forEach(function(p){
+      if(p === best) p.link.setAttribute('aria-current', 'true');
+      else p.link.removeAttribute('aria-current');
+    });
+  }
+  mark();
+  window.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('resize', mark, {passive:true});
+})();
+</script>
 </body>
 </html>
