@@ -253,8 +253,16 @@ nav[aria-label="Site header"].scrolled .nav-menu{display:none;}
 /* this page's own adjustments */
 .brand{text-decoration:none; color:inherit; font-family:'Archivo Black',sans-serif; text-transform:uppercase; letter-spacing:.02em; display:inline-flex; align-items:center; gap:7px;}
 .brand-87{background:var(--accent); color:#fff; border-radius:7px; padding:1px 8px 2px; display:inline-block;}
-/* the results panel owns the top of this page, so the pill does not come back on scroll up */
-nav[aria-label="Site header"].scrolled .nav-inner{transform:translateY(-90px); opacity:0; pointer-events:none;}
+/* the bar behaves as it does on the main site: away on the way down, back on the way
+   up. The results panel drops below it while it is showing, so the two never overlap */
+nav[aria-label="Site header"].scrolled:not(.nav-peek) .nav-inner{transform:translateY(-90px); opacity:0; pointer-events:none;}
+nav[aria-label="Site header"].scrolled.nav-peek .nav-inner{transform:translateY(0); opacity:1;}
+.stick{transition:top .25s ease;}
+body.nav-showing .stick{top:64px;}
+.nav-link[aria-current="page"]{ color:var(--accent); }
+/* the main site pins the bar to the top of the viewport; without a top value
+   position:sticky resolves to top:auto and the bar simply scrolls away */
+nav[aria-label="Site header"]{ position:sticky; top:0; z-index:40; }
 </style>
 <link rel="stylesheet" href="../theme.css">
 </head>
@@ -273,6 +281,8 @@ nav[aria-label="Site header"].scrolled .nav-inner{transform:translateY(-90px); o
     <a class="brand" href="../">The <span class="brand-87">87</span></a>
     <div class="nav-right">
       <a class="nav-link" href="../">All polls</a>
+      <a class="nav-link" href="./" aria-current="page">Find my seat</a>
+      <a class="nav-link" href="../#our-buses">Our buses</a>
       <a class="nav-link" href="../#about">About</a>
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -742,12 +752,28 @@ window.THE87_GOATCOUNTER = '';
     syncIcons();
   });
 })();
-/* the bar lifts away once you are past the hero, as on the main site; it does not come
-   back on scroll up here, because the sticky result panel owns the top of this page */
+/* the bar lifts away on the way down and comes back on the way up, as on the main
+   site; while it is back the sticky results panel sits below it rather than under it */
 (function(){
   var navEl = document.querySelector('nav[aria-label="Site header"]');
   if(!navEl) return;
-  function set(){ navEl.classList.toggle('scrolled', (window.scrollY || 0) > 260); }
+  var lastY = window.scrollY || 0, wasScrolled = false;
+  function set(){
+    var y = window.scrollY || 0, scrolled = y > 260;
+    navEl.classList.toggle('scrolled', scrolled);
+    if(!scrolled){
+      navEl.classList.remove('nav-peek');
+    } else if(!wasScrolled){
+      navEl.classList.add('nav-peek');            // keep it for the step over the threshold
+    } else {
+      var delta = y - lastY;
+      if(delta < -4) navEl.classList.add('nav-peek');
+      else if(delta > 4) navEl.classList.remove('nav-peek');
+    }
+    document.body.classList.toggle('nav-showing', scrolled && navEl.classList.contains('nav-peek'));
+    wasScrolled = scrolled;
+    lastY = y;
+  }
   set();
   window.addEventListener('scroll', set, {passive:true});
 })();
