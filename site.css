@@ -1081,3 +1081,14 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
 .hero2-tag-cta{ color:var(--ink); text-decoration:none; white-space:nowrap;
   border-bottom:1.5px solid var(--accent); padding-bottom:1px; }
 .hero2-tag-cta:hover{ color:var(--accent); }
+
+/* ---- the 87 as a strip, on every row ---- */
+/* colours are a hard-stop gradient over the seat counts, set inline per row;
+   the 87 divisions are a second gradient here. One element, no children, so a
+   preview on all 105 rows costs 105 nodes rather than 9,135. */
+.seat-strip{ display:block; position:relative; height:9px; margin-top:10px;
+  border-radius:2px; overflow:hidden; background-image:var(--seats); }
+.seat-strip::after{ content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg,
+    transparent 0 calc(100% / 87 - 1px), var(--paper) calc(100% / 87 - 1px) calc(100% / 87)); }
+.entry.open .seat-strip{ opacity:.45; }   /* the bus below says it better */

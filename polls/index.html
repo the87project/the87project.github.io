@@ -43,7 +43,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="stylesheet" href="/theme.css?v=7">
 </head>
 <body>
@@ -506,6 +506,30 @@ function bumpReaction(id, kind, btnEl, countEl){
 
 const CABINET_STANDFIRST = "When Andy Burnham became prime minister on 20 July 2026, he reshaped the cabinet. Each role below shows the minister leaving and the minister arriving — where both have been polled, their buses pass in opposite directions. One caveat: these are favourability ratings, so they show how well known and how liked each figure is, not approval of their performance in the job. Figures are the latest published from Ipsos and YouGov (July to September 2026); outgoing ministers' figures are from before they left. The two pollsters use different question wording and are not directly comparable, so each entry says which one it uses.";
 
+/* The 87 as a strip: one element per row, no children. The colours are a
+   hard-stop gradient over the seat counts and the 87 divisions are a second
+   gradient in CSS, so a preview on every row costs nothing in the DOM. */
+function seatStrip(groups, counts){
+  let stops = [], cum = 0;
+  groups.forEach((g, i) => {
+    const a = (cum / TOTAL * 100).toFixed(3), b = ((cum + counts[i]) / TOTAL * 100).toFixed(3);
+    stops.push(g.color + ' ' + a + '% ' + b + '%');
+    cum += counts[i];
+  });
+  return 'linear-gradient(90deg,' + stops.join(',') + ')';
+}
+
+/* Build this row's bus the first time it is opened, then leave it built. */
+function buildBus(roomWrap){
+  if(!roomWrap || roomWrap.getAttribute('data-bus') !== 'pending') return;
+  const p = roomWrap.__busParams; if(!p) return;
+  roomWrap.removeAttribute('data-bus');
+  const {svg, counts, lists} = roomSvg(p.groups, p.seed, !!p.flipped, p.stable);
+  roomWrap.insertAdjacentHTML('afterbegin', svg);
+  roomWrap.__planData = {groups: p.groups, counts: counts, lists: lists, seed: p.seed, stable: p.stable};
+  wirePlanToggle(roomWrap, roomWrap.__planData);
+}
+
 // Wire the bird's-eye toggle inside `scope`. Split out of render() so the compare panel can
 // re-wire its cloned cards: cloneNode(true) copies the button but not its click handler.
 function wirePlanToggle(scope, data){
@@ -681,17 +705,18 @@ function render(){
       // two buses per role: outgoing minister driving left (mirrored), incoming driving right
       const rendered = e.pairing.map((p, pi) => {
         const seed = 42 + i*7 + pi*3;
-        const {svg, counts, lists} = roomSvg(p.groups, seed, p.status === 'outgoing');
+        const counts = seatCounts(p.groups);      /* the bus waits for the row to open */
         const legendHtml = p.groups.map((g, gi) => `
           <span class="legend-item"><span class="legend-swatch" style="background:${g.color}"></span>${g.label} (${counts[gi]}) &middot; ${g.pct}%</span>
         `).join('');
-        return {p, svg, legendHtml, counts, lists, seed};
+        return {p, legendHtml, counts, seed};
       });
 
       wrap.innerHTML = `
         <div class="entry-head">
           ${specHtml(e)}
           <h2>${e.question}</h2>
+          ${rendered.map(r => `<span class="seat-strip" aria-hidden="true" style="--seats:${seatStrip(r.p.groups, r.counts)}"></span>`).join('')}
         </div>
         ${rendered.map((r, ri) => `
           ${ri === 1 ? `<div class="handover">${rendered[0].p.name} <span class="handover-arrow">&rarr;</span> ${rendered[1].p.name}</div>` : ''}
@@ -700,7 +725,7 @@ function render(){
             <span class="pair-name">${r.p.name}</span>
             <span class="pair-net">${netStr(r.p.groups)}</span>
           </div>
-          <div class="room-wrap">${r.svg}<button type="button" class="plan-toggle" aria-pressed="false">Bird's-eye view</button></div>
+          <div class="room-wrap" data-bus="pending"><button type="button" class="plan-toggle" aria-pressed="false">Bird's-eye view</button></div>
           <div class="legend">${r.legendHtml}</div>
           ${viewNote(r.p.name, r.p.groups, r.counts)}
         `).join('')}
@@ -712,8 +737,7 @@ function render(){
       // a pairing holds two buses, so scope each toggle to its own .room-wrap rather than the entry
       wrap.querySelectorAll('.room-wrap').forEach((rw, ri) => {
         const r = rendered[ri]; if(!r) return;
-        rw.__planData = {groups: r.p.groups, counts: r.counts, lists: r.lists, seed: r.seed};
-        wirePlanToggle(rw, rw.__planData);
+        rw.__busParams = {groups: r.p.groups, counts: r.counts, seed: r.seed, flipped: r.p.status === 'outgoing'};
       });
       const rcounts0 = getReactionCounts(e.id);
       wrap.querySelectorAll('.react-btn').forEach(btn=>{
@@ -731,7 +755,11 @@ function render(){
     const views = (e.breakdowns && e.breakdowns.length > 1) ? e.breakdowns : null;
     const openGroups = views ? views[0].groups : e.groups;
     const planSeed = 42 + i*7;
-    const {svg, counts, lists} = roomSvg(openGroups, planSeed, false, !!views);
+    /* the bus is NOT built here. Building all 105 up front put 102,504
+       elements on the page to show one. seatCounts is the cheap part and the
+       cards, legend and seat strip all need it, so it stays; the 901-element
+       SVG waits until its row is opened. */
+    const counts = seatCounts(openGroups);
 
     const cardsFor = (gs, cnts) => gs.map((g, gi) => `
       <div class="card">
@@ -766,10 +794,11 @@ function render(){
       <div class="entry-head">
         ${specHtml(e)}
         <h2>${e.question}</h2>
+        <span class="seat-strip" aria-hidden="true" style="--seats:${seatStrip(openGroups, counts)}"></span>
       </div>
       ${badgeHtml}
       ${bdHtml}
-      <div class="room-wrap">${svg}<button type="button" class="plan-toggle" aria-pressed="false">Bird's-eye view</button></div>
+      <div class="room-wrap" data-bus="pending"><button type="button" class="plan-toggle" aria-pressed="false">Bird's-eye view</button></div>
       <div class="legend">${legendHtml}</div>
       ${views ? `<p class="bd-base" aria-live="polite">${views[0].base}</p>` : ''}
       ${e.who ? viewNote(e.who, e.groups, counts) : ''}
@@ -783,8 +812,7 @@ function render(){
     // bird's-eye view needs is parked on the element and the toggle is re-wired per copy.
     const singleWrap = wrap.querySelector('.room-wrap');
     if(singleWrap){
-      singleWrap.__planData = {groups: openGroups, counts: counts, lists: lists, seed: planSeed, stable: !!views};
-      wirePlanToggle(singleWrap, singleWrap.__planData);
+      singleWrap.__busParams = {groups: openGroups, counts: counts, seed: planSeed, stable: !!views};
     }
 
     // Breakdown chips: redraw this one bus for the chosen cut. The bus is rebuilt whole, back to the
@@ -1707,7 +1735,7 @@ openFromHash();
 
   const closeInline = () => { feed.querySelectorAll('.entry.open').forEach(x => x.classList.remove('open')); };
   const openInline = el => {
-    closeInline(); el.classList.add('open'); mark();
+    closeInline(); el.querySelectorAll('.room-wrap').forEach(buildBus); el.classList.add('open'); mark();
     requestAnimationFrame(() => el.scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'}));
   };
 
@@ -1775,16 +1803,16 @@ openFromHash();
        reopen it under you. */
     if(!hash && !decorate.done){
       const f = feed.querySelector('.entry');
-      if(f){ decorate.done = true; f.classList.add('open'); }
+      if(f){ decorate.done = true; f.querySelectorAll('.room-wrap').forEach(buildBus); f.classList.add('open'); }
     }
-    if(hash && !decorate.done){ const t = document.getElementById(hash); if(t && t.classList.contains('entry')){ decorate.done = true; t.classList.add('open'); mark(); } }
+    if(hash && !decorate.done){ const t = document.getElementById(hash); if(t && t.classList.contains('entry')){ decorate.done = true; t.querySelectorAll('.room-wrap').forEach(buildBus); t.classList.add('open'); mark(); } }
   };
   renderTray();
   decorate();
   new MutationObserver(decorate).observe(feed, {childList: true});
   window.addEventListener('hashchange', () => {
     const id = (location.hash || '').replace('#', ''); const t = id && document.getElementById(id);
-    if(t && t.classList && t.classList.contains('entry')){ setTimeout(() => { const t2 = document.getElementById(id); if(!t2) return; closeInline(); t2.classList.add('open'); mark(); t2.scrollIntoView({block: 'start'}); }, 60); }
+    if(t && t.classList && t.classList.contains('entry')){ setTimeout(() => { const t2 = document.getElementById(id); if(!t2) return; closeInline(); t2.querySelectorAll('.room-wrap').forEach(buildBus); t2.classList.add('open'); mark(); t2.scrollIntoView({block: 'start'}); }, 60); }
   });
 })();
 
