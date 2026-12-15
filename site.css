@@ -977,13 +977,19 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
 
 /* one scene, drawn small in plenty of space. The stage is tall enough that the road,
    at its 30 degrees, leaves by the left and right edges of the page rather than stopping */
+/* the box used to be tall enough for the road to reach both bottom corners
+   (57.6vw is the tangent of its 30 degrees). At 1440 that made it 1003px
+   around a bus 396px tall: roughly 600px of nothing to scroll past. It is
+   capped against the screen now, and the road leaves by the sides instead
+   of the corners, which the overflow was already hiding anyway. */
 .hero2-art{ --k:calc(clamp(270px,34vw,520px) / 1050); --lift:10vw;
   margin:0; padding:0; position:relative; overflow:hidden;
-  height:calc(57.6vw + 258 * var(--k) + 24px + var(--lift)); }
-.hero2-scene{ position:absolute; left:calc(50% + 11vw); top:calc(143 * var(--k) + 22.5vw + 12px + var(--lift)); overflow:visible; display:block;
+  height:min(calc(57.6vw + 258 * var(--k) + 24px + var(--lift)), 56vh); }
+.hero2-scene{ position:absolute; left:calc(50% + 11vw); top:50%; overflow:visible; display:block;
   width:clamp(270px,34vw,520px); aspect-ratio:1050/850; height:auto;
-  /* pins the middle of the road to the middle of the stage */
-  transform:translate(-50%,-40.6%); }
+  /* middle of the road to the middle of the stage, measured off the box so it
+     holds whatever height the box ends up with */
+  transform:translate(-50%,-50%); }
 :root[data-theme="dark"] .hero2-scene{ opacity:.88; }
 /* the moon sits back along the line the shadows run, so it reads as what cast
    them: they fall away down-right, so it hangs up-left, and the lit edge of the

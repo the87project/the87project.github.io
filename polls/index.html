@@ -43,7 +43,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <link rel="stylesheet" href="/theme.css?v=7">
 </head>
 <body>
@@ -1562,7 +1562,6 @@ window.addEventListener('hashchange', openFromHash);
 
 render();
 openFromHash();
-
 /* ---------- MOTION: smooth scroll, reveals, count-up, pill bar ---------- */
 (function(){
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1770,6 +1769,14 @@ openFromHash();
     }
     mark(); setHint();
     const hash = (location.hash || '').replace('#', '');
+    /* the list arrives as a column of closed rows, which says little about
+       what a poll here looks like. With no poll named in the link, open the
+       first so you land on a drawn bus. Once only, so a filter does not
+       reopen it under you. */
+    if(!hash && !decorate.done){
+      const f = feed.querySelector('.entry');
+      if(f){ decorate.done = true; f.classList.add('open'); }
+    }
     if(hash && !decorate.done){ const t = document.getElementById(hash); if(t && t.classList.contains('entry')){ decorate.done = true; t.classList.add('open'); mark(); } }
   };
   renderTray();
