@@ -1009,7 +1009,7 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
   font-size:clamp(30px,5.2vw,52px); color:var(--ink);
 }
 .hero2-tag{
-  margin:10px 0 0; max-width:30ch;
+  margin:10px 0 0; max-width:54ch;
   font-size:clamp(14px,1.5vw,17px); line-height:1.45; color:var(--ink-soft);
 }
 /* on a wide screen the block moves into the empty left of the illustration */
@@ -1068,3 +1068,10 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
   .promo-card{ padding:22px; }
   .promo-cta{ width:100%; text-align:center; }
 }
+
+/* the invitation half of the tagline goes where it is inviting you */
+/* the invitation breaks to its own line rather than across the middle of
+   itself, which is what it did on a phone */
+.hero2-tag-cta{ color:var(--ink); text-decoration:none; white-space:nowrap;
+  border-bottom:1.5px solid var(--accent); padding-bottom:1px; }
+.hero2-tag-cta:hover{ color:var(--accent); }
