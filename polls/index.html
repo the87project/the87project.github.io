@@ -43,8 +43,8 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/theme.css?v=9">
+<link rel="stylesheet" href="/site.css?v=14">
+<link rel="stylesheet" href="/theme.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#entries">Skip to the polls</a>
@@ -57,12 +57,6 @@
       <a class="nav-link" href="/where-you-sit/" id="navQuiz">Find my seat</a>
       <a class="nav-link" href="/about/#our-buses" id="navBuses">Our buses</a>
       <a class="nav-link" href="/about/" id="navAbout">About</a>
-      <button id="navSearch" class="nav-search" type="button" aria-label="Open search" title="Search the polls" aria-expanded="false" aria-controls="searchbar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
-      <div class="searchbar" id="searchbar" role="search">
-        <input id="searchInput" class="search-input" type="search" placeholder="Search the polls, e.g. poverty, women, NHS, Farage" aria-label="Search polls" autocomplete="off">
-        <button id="searchClear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
-        <div class="search-suggest" data-lenis-prevent id="searchSuggest" role="listbox" aria-label="Search suggestions" hidden></div>
-      </div>
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -91,6 +85,14 @@
   </aside>
 
   <div class="content">
+    <!-- search sits at the top of the list it searches. It lived in the bar as
+         an icon that opened over the links, which is what made the bar read
+         differently on this page from every other one. -->
+    <div class="searchbar" id="searchbar" role="search">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search the polls" aria-label="Search polls" autocomplete="off">
+      <button id="searchClear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+      <div class="search-suggest" data-lenis-prevent id="searchSuggest" role="listbox" aria-label="Search suggestions" hidden></div>
+    </div>
     <p class="search-status" id="searchStatus" aria-live="polite" hidden></p>
     <div class="sortbar" id="sortbar" role="region" aria-label="Sort polls">
       <span class="sortbar-label">Sort</span>
@@ -1380,17 +1382,13 @@ document.addEventListener('keydown', ev => {
   const t = document.activeElement && document.activeElement.tagName;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(t) || currentFilter === 'about') return;
   ev.preventDefault();
-  const navEl3 = document.querySelector('nav[aria-label="Site header"]');
-  if(navEl3){ navEl3.classList.add('scrolled', 'search-open'); const nsBtn = document.getElementById('navSearch'); if(nsBtn) nsBtn.setAttribute('aria-expanded', 'true'); }
+  searchInput.scrollIntoView({block: 'center', behavior: 'auto'});
   searchInput.focus();
 });
 
-/* the search control in the bar on every other page is a link to /polls/#search,
-   so arriving with that hash opens the box here. The hash is dropped again: the
-   row opener below reads the hash as a poll id, and this one names no poll. */
+/* an old link from the bar on another page; the box is always on screen here
+   now, so the hash just puts the cursor in it */
 if((location.hash || '') === '#search'){
-  const navEl4 = document.querySelector('nav[aria-label="Site header"]');
-  if(navEl4){ navEl4.classList.add('search-open'); const nb = document.getElementById('navSearch'); if(nb) nb.setAttribute('aria-expanded', 'true'); }
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   setTimeout(() => searchInput.focus({preventScroll:true}), 60);
 }
@@ -1645,49 +1643,24 @@ openFromHash();
       window.the87Lenis = lenis;
     }catch(e){ lenis = null; }
   }
-  // pill bar
+  /* the bar: nothing to do here any more. It used to tuck away on the way
+     down, swap in a floating pill and open a search box over its own links,
+     which is why it read as a different bar depending on where you were.
+     'scrolled' is still set because a stylesheet hangs a hairline off it. */
   const navEl = document.querySelector('nav[aria-label="Site header"]');
-  // the pill hides on scroll down, reappears on scroll up (or while search is open)
-  let navLastY = window.scrollY || 0, navWasScrolled = false;
-  // mark the icon's state without going through openNavSearch/closeNavSearch, which focus
-  // the input and clear the query - neither is wanted when the reader is only scrolling
-  const setSearchExpanded = on => { const b = document.getElementById('navSearch'); if(b) b.setAttribute('aria-expanded', String(on)); };
   const setScrolled = () => {
     if(!navEl) return;
-    /* the bar does not react to scrolling at all: it used to tuck away on the
-       way down and open its search box on the way up, so the banner changed
-       shape as you read. nav-peek stays on, which is what keeps it in place. */
-    const y = window.scrollY || 0, scrolled = y > 260;
-    navEl.classList.toggle('scrolled', scrolled);
+    navEl.classList.toggle('scrolled', (window.scrollY || 0) > 260);
     navEl.classList.add('nav-peek');
-    navWasScrolled = scrolled;
-    navLastY = y;
   };
   window.addEventListener('scroll', setScrolled, {passive:true}); setScrolled();
-  const ns = document.getElementById('navSearch'), si = document.getElementById('searchInput'), sb = document.getElementById('searchbar');
-  const closeNavSearch = () => { if(!navEl) return; navEl.classList.remove('search-open'); ns.setAttribute('aria-expanded', 'false'); if(si.value) clearSearch(); };
-  const openNavSearch = () => { if(!navEl) return; navEl.classList.add('search-open', 'nav-peek'); ns.setAttribute('aria-expanded', 'true'); setTimeout(() => si.focus({preventScroll:true}), 50); };
-  if(ns && si && sb){
-    ns.addEventListener('click', () => { navEl.classList.contains('search-open') ? closeNavSearch() : openNavSearch(); });
-    // clicking anywhere in the box (not just the text caret) focuses the input
-    sb.addEventListener('mousedown', ev => { if(document.activeElement !== si && ev.target !== searchClear) si.focus(); });
-    // clicking anywhere else in the pill (not just the small icon) also opens search, while it's still collapsed
-    const navInner = navEl.querySelector('.nav-inner');
-    if(navInner) navInner.addEventListener('click', ev => {
-      if(!navEl.classList.contains('scrolled') || navEl.classList.contains('search-open')) return;
-      if(ev.target.closest('.theme-toggle, .nav-link, #navSearch')) return;
-      openNavSearch();
-    });
-    document.addEventListener('click', ev => {
-      if(!navEl.classList.contains('search-open')) return;
-      if(navEl.contains(ev.target)) return;
-      closeNavSearch();
-    });
-    document.addEventListener('keydown', ev => {
-      if(ev.key !== 'Escape' || document.activeElement !== si) return;
-      if(navEl.classList.contains('search-open') && searchSuggest.hidden && !si.value) closeNavSearch();
-    });
-  }
+
+  /* clicking the box anywhere, not only the caret, puts you in the field */
+  const si = document.getElementById('searchInput'), sb = document.getElementById('searchbar');
+  if(si && sb) sb.addEventListener('mousedown', ev => {
+    if(document.activeElement !== si && ev.target !== searchClear) si.focus();
+  });
+
   // reveals + count-up
   if(!root.classList.contains('motion') || !('IntersectionObserver' in window)) return;
   const countUp = el => {
