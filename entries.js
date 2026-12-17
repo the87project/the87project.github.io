@@ -3,6 +3,22 @@
    carrying a second copy that would drift. Loaded before the page scripts. */
 const ENTRIES = [
   {
+    id: 'voting-intention-mid-dec-2026',
+    cat: 'votingintention', catLabel: 'Voting Intention', date: 'Dec 2026',
+    question: 'If there were an election tomorrow?',
+    groups: [
+      {label:'Labour', pct:27, color:'#DC241F'},
+      {label:'Conservative', pct:21, color:'#0087DC'},
+      {label:'Reform UK', pct:21, color:'#12B6CF'},
+      {label:'Liberal Democrat', pct:12, color:'#FAA61A'},
+      {label:'Green', pct:10, color:'#6AB023'},
+      {label:'Other parties', pct:9, color:'#A9A69E'},
+    ],
+    analysis: "Labour has 24 seats, the Conservatives and Reform 18 each, the Lib Dems 10, the Greens 9, and 8 passengers have gone to parties too small to list one by one here. Labour's lead over the Conservatives widened from four points to six this week: Labour and Reform each gained a point while the Conservatives and Lib Dems each lost one. The more interesting row is behind the leader. The Conservatives and Reform are level on 21%, so the order of second and third is a tie, not a result, and a move of a point either way in a single weekly poll sits inside the margin of error. The published figures add to exactly 100 and no don't-know is given, so these 87 are decided voters.",
+    source: 'YouGov for The Times and Sky News, 13\u201314 December 2026 (n=2,262 GB adults). SNP 3%, Restore Britain 3%, Plaid Cymru 1% and Others 2% are combined here as \u2018Other parties\u2019. No don\u2019t-know figure is published.',
+    url: 'https://yougov.com/en-gb/articles/56161-voting-intention-13-14-december-2026-lab-27-ref-21-con-21-ld-12-grn-10'
+  },
+  {
     id: 'voting-intention-late-nov-2026',
     cat: 'votingintention', catLabel: 'Voting Intention', date: 'Nov 2026',
     question: 'If there were an election tomorrow?',
