@@ -1569,7 +1569,10 @@ async function saveBusImage(btn){
     const legY = y + 20; y += legendRows.length * 36 + 14;
     const srcY = y + 18; y += srcLines.length * 24 + 24;
     const footY = y + 22; const H = footY + 40;
-    const busSvg = room.outerHTML.replace(/href="(bus|bus-departing)\.png"/g, (m, n) => n === 'bus' ? `href="${busPng}"` : `href="${busPng}"`);
+    /* the markup says href="/bus.png" with a leading slash, which this pattern
+       did not allow, so the drawn bus was never swapped for its data URI and
+       every saved card came out as passengers floating with no bus around them */
+    const busSvg = room.outerHTML.replace(/href="\/?(bus|bus-departing)\.png"/g, () => `href="${busPng}"`);
     let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`
       + `<defs><style>@font-face{font-family:'Archivo Black';src:url(${fBlack}) format('woff2');}@font-face{font-family:'Archivo';font-weight:100 900;src:url(${fArch}) format('woff2');}</style></defs>`
       + `<rect width="${W}" height="${H}" fill="#FAF6EC"/>`
