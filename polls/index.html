@@ -1386,6 +1386,19 @@ document.addEventListener('keydown', ev => {
   searchInput.focus();
 });
 
+/* X, Facebook and the other scrapers throw away everything after the '#', so
+   a share link that carried the poll in a fragment looked to them like the
+   same address for every poll on the page: one cached preview card shared by
+   all of them, and nothing anyone could do to make it fetch a new one. The
+   poll now rides in the query string, which they keep, so each poll is an
+   address they have not seen. Old #poll- links still work untouched. */
+try{
+  var _p = new URLSearchParams(location.search).get('p');
+  if(_p && !(location.hash || '')){
+    history.replaceState(null, '', location.pathname + '#poll-' + _p);
+  }
+}catch(_e){}
+
 /* an old link from the bar on another page; the box is always on screen here
    now, so the hash just puts the cursor in it */
 if((location.hash || '') === '#search'){
@@ -1477,7 +1490,7 @@ function deployedOn(){
 
 // ----- sharing: link to one poll, and save one bus as an image -----
 const SITE_HOME = 'https://the87project.com/';
-function pollUrl(id){ return SITE_HOME + '#poll-' + id; }
+function pollUrl(id){ return SITE_HOME + 'polls/?p=' + id; }
 function actStatus(btn, msg){
   const el = btn.parentElement && btn.parentElement.querySelector('.act-status');
   if(!el) return;
