@@ -1526,7 +1526,7 @@ async function saveBusImage(btn){
   actStatus(btn, 'Making image…');
   try{
     const [busPng, fBlack, fArch] = await Promise.all([
-      dataUri('/bus.png'), dataUri('fonts/archivo-black-latin-400-normal.woff2'), dataUri('fonts/archivo-latin-wght-normal.woff2')
+      dataUri('/bus.png'), dataUri('/fonts/archivo-black-latin-400-normal.woff2'), dataUri('/fonts/archivo-latin-wght-normal.woff2')
     ]);
     await document.fonts.ready;
     const W = 1200, PAD = 56;
