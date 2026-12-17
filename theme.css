@@ -260,3 +260,24 @@ body .hero2 h1.hero2-title{
   font-size:clamp(30px,5vw,52px) !important;
   line-height:1.04; letter-spacing:-0.025em; max-width:none; margin:0;
 }
+
+/* ---- the search box drops below the bar, and the bar never changes ---- */
+/* it used to take the bar over: the wordmark vanished and the four links were
+   thrown from the right edge to the left. Any box sharing that row moves them,
+   so it does not share the row. The bar is the same five things, in the same
+   places, open or closed. */
+body nav[aria-label="Site header"]{ position:sticky; }
+body nav[aria-label="Site header"].search-open .brand,
+body nav[aria-label="Site header"].search-open .theme-toggle{ display:inline-flex !important; }
+body nav[aria-label="Site header"].search-open .nav-right{ flex:0 0 auto !important; width:auto !important; }
+body nav[aria-label="Site header"].search-open .searchbar{
+  position:absolute; left:0; right:0; top:100%;
+  display:flex; margin:0; padding:12px max(16px, calc(50% - 712px)) 14px;
+  background:var(--bg); border-bottom:1px solid var(--rule-soft);
+  box-shadow:0 14px 28px rgba(20,23,26,.07);
+}
+body nav[aria-label="Site header"].search-open .searchbar .search-input{ font-size:17px; }
+body nav[aria-label="Site header"] .search-clear{ right:max(18px, calc(50% - 710px)); }
+body nav[aria-label="Site header"] .search-suggest{
+  left:max(16px, calc(50% - 712px)); right:auto; top:calc(100% - 2px);
+}

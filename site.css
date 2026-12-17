@@ -1091,4 +1091,31 @@ nav[aria-label="Site header"]:not(.scrolled){ position:absolute; top:0; left:0; 
 .seat-strip::after{ content:''; position:absolute; inset:0;
   background:repeating-linear-gradient(90deg,
     transparent 0 calc(100% / 87 - 1px), var(--paper) calc(100% / 87 - 1px) calc(100% / 87)); }
-.entry.open .seat-strip{ opacity:.45; }   /* the bus below says it better */
+.entry.open .seat-strip{ display:none; }  /* the bus below says it in full */
+
+/* ---- the answer, in words, on every closed row ---- */
+/* the strip shows the shape of a result; this says what it was. Two spans and
+   two dots per row, so it costs about as little as the strip does. */
+/* .entry-head is a two-column grid - a 1.4rem "+" column and the text - and an
+   unplaced child lands in the narrow one, which folded this line into a 22px
+   column one word wide. The strip was riding on auto placement too. */
+.entry-head .seat-strip, .entry-head .seat-top{ grid-column:2; }
+.seat-top{ display:flex; flex-wrap:wrap; align-items:center; gap:3px 14px; margin-top:8px;
+  font-family:'Archivo',sans-serif; font-weight:500; font-size:12.5px; color:var(--ink-soft); }
+.seat-top .st-of{ font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--slate); }
+.seat-top .st-part{ display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.seat-top .st-dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.seat-top b{ font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
+.entry.open .seat-top{ display:none; }   /* the legend under the bus says it in full */
+
+/* ---- the one poll that opens itself is the newest one, and says so ---- */
+/* it used to be whichever row happened to sort first, with nothing to say why
+   it was open: the same row, labelled, reads as the lead story instead. */
+.lead-label{ display:flex; align-items:center; gap:10px; margin:2px 0 4px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); }
+.lead-label::after{ content:''; flex:1 1 auto; height:1px; background:var(--rule); opacity:.6; }
+.seat-top .st-stamp{ margin-left:auto; font-family:var(--mono); font-size:10.5px;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--slate); white-space:nowrap; }
+@media (max-width:620px){ .seat-top .st-stamp{ margin-left:0; } }

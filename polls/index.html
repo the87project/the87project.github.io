@@ -43,8 +43,8 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/site.css?v=8">
-<link rel="stylesheet" href="/theme.css?v=7">
+<link rel="stylesheet" href="/site.css?v=13">
+<link rel="stylesheet" href="/theme.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#entries">Skip to the polls</a>
@@ -519,6 +519,33 @@ function seatStrip(groups, counts){
   return 'linear-gradient(90deg,' + stops.join(',') + ')';
 }
 
+/* A closed row used to be a date, a question and a coloured bar: it said a poll
+   existed, not what it found. This is the answer in words - the two largest
+   groups, in passengers, which is the unit the whole site is written in.
+   "Don't know" is only shown when it actually came first, because a row led by
+   it reads as a finding rather than as filler. */
+const DK = /^(don'?t know|not sure|no opinion|unsure|neither)/i;
+function topLine(groups, counts, e){
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let rank = groups.map((g, i) => ({g: g, n: counts[i]})).sort((a, b) => b.n - a.n);
+  if(rank.length && !DK.test(rank[0].g.label)) rank = rank.filter(r => !DK.test(r.g.label));
+  rank = rank.slice(0, 2);
+  if(!rank.length) return '';
+  /* some labels are a sentence ("A failure, and always was going to be"), which
+     wrapped the line and doubled the height of every row carrying one */
+  const short = t => String(t).length > 26 ? String(t).slice(0, 25).trim() + '\u2026' : String(t);
+  return '<span class="seat-top">' + rank.map(r =>
+    '<span class="st-part"><span class="st-dot" style="background:' + r.g.color + '"></span>'
+    + '<span class="st-label" title="' + esc(r.g.label) + '">' + esc(short(r.g.label)) + '</span>'
+    + ' <b>' + r.n + '</b></span>').join('')
+    + '<span class="st-of">of ' + TOTAL + '</span>'
+    /* a closed row hid its date and section entirely - the pills only appear
+       once it is open - so a column of 105 said nothing about when any of it
+       was asked. It rides on the end of this line rather than taking one. */
+    + (e ? '<span class="st-stamp">' + esc(e.date || '') + (e.catLabel ? ' \u00b7 ' + esc(e.catLabel) : '') + '</span>' : '')
+    + '</span>';
+}
+
 /* Build this row's bus the first time it is opened, then leave it built. */
 function buildBus(roomWrap){
   if(!roomWrap || roomWrap.getAttribute('data-bus') !== 'pending') return;
@@ -717,6 +744,7 @@ function render(){
           ${specHtml(e)}
           <h2>${e.question}</h2>
           ${rendered.map(r => `<span class="seat-strip" aria-hidden="true" style="--seats:${seatStrip(r.p.groups, r.counts)}"></span>`).join('')}
+          ${rendered.map((r, ri) => topLine(r.p.groups, r.counts, ri === 0 ? e : null)).join('')}
         </div>
         ${rendered.map((r, ri) => `
           ${ri === 1 ? `<div class="handover">${rendered[0].p.name} <span class="handover-arrow">&rarr;</span> ${rendered[1].p.name}</div>` : ''}
@@ -795,6 +823,7 @@ function render(){
         ${specHtml(e)}
         <h2>${e.question}</h2>
         <span class="seat-strip" aria-hidden="true" style="--seats:${seatStrip(openGroups, counts)}"></span>
+        ${topLine(openGroups, counts, e)}
       </div>
       ${badgeHtml}
       ${bdHtml}
@@ -1356,6 +1385,16 @@ document.addEventListener('keydown', ev => {
   searchInput.focus();
 });
 
+/* the search control in the bar on every other page is a link to /polls/#search,
+   so arriving with that hash opens the box here. The hash is dropped again: the
+   row opener below reads the hash as a poll id, and this one names no poll. */
+if((location.hash || '') === '#search'){
+  const navEl4 = document.querySelector('nav[aria-label="Site header"]');
+  if(navEl4){ navEl4.classList.add('search-open'); const nb = document.getElementById('navSearch'); if(nb) nb.setAttribute('aria-expanded', 'true'); }
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  setTimeout(() => searchInput.focus({preventScroll:true}), 60);
+}
+
 
 // small "Related" label on polls shown because of word association rather than an exact match
 function tagRelated(wrap, e){
@@ -1801,9 +1840,26 @@ openFromHash();
        what a poll here looks like. With no poll named in the link, open the
        first so you land on a drawn bus. Once only, so a filter does not
        reopen it under you. */
-    if(!hash && !decorate.done){
+    /* One poll is open when you arrive, so the list leads with a drawn bus
+       rather than a column of closed rows. It is the newest one and it is
+       labelled as such: open because it is the latest, not because it sorted
+       first. Under any other sort, a search or a section filter, "first" means
+       nothing in particular, so nothing opens. Once only, so changing the
+       filter later does not reopen a row under the reader. */
+    if(!hash && !decorate.done && currentSort === 'new' && currentFilter === 'all'
+       && !(searchInput && searchInput.value.trim())){
       const f = feed.querySelector('.entry');
-      if(f){ decorate.done = true; f.querySelectorAll('.room-wrap').forEach(buildBus); f.classList.add('open'); }
+      if(f){
+        decorate.done = true;
+        f.querySelectorAll('.room-wrap').forEach(buildBus);
+        f.classList.add('open');
+        if(!document.getElementById('leadLabel')){
+          const lab = document.createElement('p');
+          lab.id = 'leadLabel'; lab.className = 'lead-label';
+          lab.textContent = 'Latest poll';
+          f.parentNode.insertBefore(lab, f);
+        }
+      }
     }
     if(hash && !decorate.done){ const t = document.getElementById(hash); if(t && t.classList.contains('entry')){ decorate.done = true; t.querySelectorAll('.room-wrap').forEach(buildBus); t.classList.add('open'); mark(); } }
   };
