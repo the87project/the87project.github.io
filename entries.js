@@ -19,6 +19,22 @@ const ENTRIES = [
     url: 'https://yougov.com/en-gb/articles/56161-voting-intention-13-14-december-2026-lab-27-ref-21-con-21-ld-12-grn-10'
   },
   {
+    id: 'london-mayor-first-preferences-dec-2026',
+    cat: 'politics', catLabel: 'Politics', date: 'Dec 2026',
+    question: 'Who would you give your first preference to for Mayor of London in 2028?',
+    groups: [
+      {label:'Khan (Labour)', pct:35, color:'#DC241F'},
+      {label:'Cleverly (Conservative)', pct:24, color:'#0087DC'},
+      {label:'Cunningham (Reform UK)', pct:19, color:'#12B6CF'},
+      {label:'Green', pct:11, color:'#6AB023'},
+      {label:'Liberal Democrat', pct:7, color:'#FAA61A'},
+      {label:'Other / independent', pct:4, color:'#A9A69E'},
+    ],
+    analysis: "Sadiq Khan is in front and that is the least interesting thing on this bus. He has 30 passengers out of 87, and a first-preference winner needs 44. Being the most popular candidate in London leaves him fourteen people short of a majority, which is the entire reason the 2028 election goes to a second round. Look behind him and you can see why he is still favourite anyway. Cleverly has 21 seats and Cunningham has 17, so the two candidates of the right are carrying 38 passengers between them, eight more than Khan, and split almost in half. Labour is down nine points on the 2024 mayoral election, which is about eight passengers who sat with Khan last time and have got off. He is winning a race he is also losing support in, because the people who might beat him have not agreed on which of them it should be.",
+    source: 'City AM / Freshwater Strategy, published 15 December 2026: first preferences for the 2028 London mayoral election. City AM prints Labour 35%, Conservative 24%, Reform UK 19%, Green 11% and Liberal Democrat 7%; the remaining 4% is shown here as other and independent candidates. The write-up gives no sample size, fieldwork dates or don\u2019t-know figure.',
+    url: 'https://www.cityam.com/majority-of-london-voters-say-khan-shouldnt-seek-a-fourth-term-in-city-hall/'
+  },
+  {
     id: 'voting-intention-late-nov-2026',
     cat: 'votingintention', catLabel: 'Voting Intention', date: 'Nov 2026',
     question: 'If there were an election tomorrow?',
