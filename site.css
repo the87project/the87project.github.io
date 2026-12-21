@@ -311,16 +311,7 @@ html.motion .entry.in .wipe{transform:scaleX(1); transition:transform 1.2s cubic
 .search-divider + .entry{border-top:none; padding-top:26px;}
 .search-rel-tag{color:var(--accent); font-weight:700;}
 
-:root{
-  --map-ground:#F1EEE6; --map-road:#4B4D54; --map-kerb:#E6BC3A;
-  --map-green:#D3DFCB; --map-green-edge:#B7C9AD; --map-tree:#9DBC8B; --map-tree-edge:#7EA06D; --map-water:#BBD6E6;
-  --map-bld1:#DDE4EB; --map-bld2:#EAE4D6; --map-bld3:#D9DDD0; --map-bld-edge:#A7ABB3; --map-roofA:#CC8D6D; --map-roofB:#8F99A6;
-}
-:root[data-theme="dark"]{
-  --map-ground:#17191C; --map-road:#2B2D32; --map-kerb:#B99A2E;
-  --map-green:#2F3F33; --map-green-edge:#44594A; --map-tree:#3F5A43; --map-tree-edge:#55745A; --map-water:#2E4558;
-  --map-bld1:#2B323A; --map-bld2:#33312C; --map-bld3:#2C332D; --map-bld-edge:#4A4F57; --map-roofA:#7A4B3A; --map-roofB:#4B5560;
-}
+.fleet .depot{width:100%; display:block;}
 .fleet .rbus{cursor:pointer; transition:opacity .12s ease;}
 .fleet .rbus:hover{opacity:.72;}
 .fleet .rbus:focus{outline:none;}

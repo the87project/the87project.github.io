@@ -39,7 +39,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/site.css?v=14">
+<link rel="stylesheet" href="/site.css?v=15">
 <link rel="stylesheet" href="/theme.css?v=10">
 <style>
 /* this page is the About section on its own, so it owns the top of the page
@@ -62,7 +62,7 @@
     <div class="nav-right">
       <a class="nav-link" href="/polls/">All polls</a>
       <a class="nav-link" href="/where-you-sit/">Find my seat</a>
-      <a class="nav-link" href="#our-buses">Our buses</a>
+      <a class="nav-link" href="/spending/">The money</a>
       <a class="nav-link" href="./" aria-current="page">About</a>
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -109,7 +109,7 @@
     <p>The 87 Project is a personal project by Anna Glynn-Henley, built to make opinion polling and official statistics easier to picture. It isn't affiliated with any employer, political party or pollster, and every figure links to the source it came from. Spotted a mistake, or just want to say hello? Email <a href="mailto:support@the87project.com">support@the87project.com</a>.</p>
 
     <h2 id="our-buses" class="method-title">Our buses</h2>
-    <p>Every poll on the site so far, one bus per poll, parked by section and colour-coded to match &mdash; the whole fleet at a glance. The traffic on the roads is just for show. Click any parked bus to jump to its section.</p>
+    <p>Every poll on the site so far, one bus per poll, parked by section and coloured to match. The length of a block is the number of polls in that section. Click any bus to jump to it.</p>
     <div id="fleetLegend" class="fleet-legend"></div>
     <div id="fleet" class="fleet"></div>
   </div>
@@ -123,6 +123,7 @@
       <a href="./">About</a>
       <a href="#methodology">Methodology &amp; sources</a>
       <a href="#our-buses">Our buses</a>
+      <a href="/spending/">Where the money goes</a>
       <a href="/where-you-sit/">Where you sit: how voters who share your views say they would vote</a>
       <a href="/survation/">Survation, a popular leader of an unpopular party, visualized</a>
       <a href="/polls/">All the polls</a>
@@ -135,7 +136,7 @@
 </footer>
 
 <script src="/entries.js?v=107"></script>
-<script src="/fleet.js"></script>
+<script src="/fleet.js?v=3"></script>
 <script>
 window.THE87_HOME = '/';
 (function(){
@@ -162,25 +163,5 @@ window.THE87_HOME = '/';
 buildFleet();
 </script>
 
-<script>
-/* About and Our buses are both on this page, so which one is red depends on
-   where you have scrolled. Our buses runs from its heading to the end of the
-   section; About has it the rest of the time. */
-(function(){
-  var buses = document.getElementById('our-buses');
-  var linkBuses = document.querySelector('.nav-link[href="#our-buses"]');
-  var linkAbout = document.querySelector('.nav-link[href="./"]');
-  if(!buses || !linkBuses || !linkAbout) return;
-  function mark(){
-    var r = buses.getBoundingClientRect();
-    var onBuses = r.top <= window.innerHeight * 0.4;
-    (onBuses ? linkBuses : linkAbout).setAttribute('aria-current', onBuses ? 'true' : 'page');
-    (onBuses ? linkAbout : linkBuses).removeAttribute('aria-current');
-  }
-  mark();
-  window.addEventListener('scroll', mark, {passive:true});
-  window.addEventListener('resize', mark, {passive:true});
-})();
-</script>
 </body>
 </html>

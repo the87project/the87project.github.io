@@ -39,7 +39,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/site.css?v=14">
+<link rel="stylesheet" href="/site.css?v=15">
 <link rel="stylesheet" href="/theme.css?v=10">
 </head>
 <body>
@@ -52,7 +52,7 @@
     <div class="nav-right">
       <a class="nav-link" href="/polls/" id="navPolls">All polls</a>
       <a class="nav-link" href="/where-you-sit/" id="navQuiz">Find my seat</a>
-      <a class="nav-link" href="/about/#our-buses" id="navBuses">Our buses</a>
+      <a class="nav-link" href="/spending/" id="navMoney">The money</a>
       <a class="nav-link" href="/about/" id="navAbout">About</a>
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -134,6 +134,8 @@
 
 <section class="wk" id="weekly" aria-label="Polls of the week"></section>
 
+<section class="wk" id="moneyband" aria-label="Where the money goes"></section>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-links" role="navigation" aria-label="Footer">
@@ -141,6 +143,7 @@
       <a href="/about/">About</a>
       <a href="/about/#methodology">Methodology &amp; sources</a>
       <a href="/about/#our-buses">Our buses</a>
+      <a href="/spending/">Where the money goes: every £100 the government spends</a>
       <a href="/polls/">All the polls</a>
       <a href="/where-you-sit/">Where you sit: how voters who share your views say they would vote</a>
       <a href="/survation/">Survation, a popular leader of an unpopular party, visualized</a>
@@ -154,6 +157,7 @@
 </footer>
 
 <script src="/entries.js?v=107"></script>
+<script src="/spending/spending-data.js?v=2"></script>
 <script>
 (function(){
   var root = document.documentElement;
@@ -259,6 +263,36 @@ function entryDateValue(e){
     a.appendChild(m); a.appendChild(q); a.appendChild(bar);
     grid.appendChild(a);
   });
+  box.appendChild(head); box.appendChild(grid);
+})();
+
+/* ---------- where the money goes: one line and the real £100 bar ---------- */
+(function(){
+  var box = document.getElementById('moneyband');
+  if(!box || typeof SPENDING === 'undefined') return;
+  var D = SPENDING;
+  var head = document.createElement('div'); head.className = 'wk-head';
+  head.innerHTML = '<b>Where the money goes</b><span>' + D.year + ' outturn</span>';
+  var grid = document.createElement('div'); grid.className = 'wk-grid';
+  grid.style.gridTemplateColumns = '1fr';
+  var a = document.createElement('a'); a.className = 'wk-card'; a.href = '/spending/';
+  var m = document.createElement('span'); m.className = 'wk-meta';
+  m.textContent = 'HM Treasury \u00b7 DWP \u00b7 HMRC \u00b7 ONS';
+  var q = document.createElement('span'); q.className = 'wk-q';
+  q.textContent = 'Of every \u00a3100 the government spent last year, \u00a3' + D.to[0].p.toFixed(2)
+    + ' went on ' + D.to[0].n.toLowerCase() + ', \u00a3' + D.to[1].p.toFixed(2) + ' on '
+    + D.to[1].n.toLowerCase() + ', and \u00a3' + D.borrowedP.toFixed(2) + ' of it was borrowed.';
+  var bar = document.createElement('span'); bar.className = 'wk-bar'; bar.setAttribute('aria-hidden','true');
+  D.to.forEach(function(t, i){
+    if(t.p <= 0) return;
+    var seg = document.createElement('i');
+    seg.style.width = t.p + '%';
+    seg.style.background = 'var(--ink)';
+    seg.style.opacity = (i % 2 ? 0.45 : 0.8);
+    bar.appendChild(seg);
+  });
+  a.appendChild(m); a.appendChild(q); a.appendChild(bar);
+  grid.appendChild(a);
   box.appendChild(head); box.appendChild(grid);
 })();
 </script>

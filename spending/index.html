@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the money goes — every £100 the UK government spends | The 87</title>
+<meta name="theme-color" content="#D9D8D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="The 87">
+<meta name="description" content="Of every £100 the UK government spent in 2025-26, where it came from and what it went on — and, where the people are actually counted, how many of 87 each payment reached.">
+<link rel="canonical" href="https://the87project.com/spending/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The 87 Project">
+<meta property="og:title" content="Where the money goes — every £100 the UK government spends">
+<meta property="og:description" content="Of every £100 the UK government spent in 2025-26, where it came from and what it went on — and, where the people are actually counted, how many of 87 each payment reached.">
+<meta property="og:url" content="https://the87project.com/spending/">
+<meta property="og:image" content="https://the87project.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Please find your seat. UK opinion, one bus at a time. An illustrated red double-decker bus beside a bus stop and a queue of passengers">
+<meta name="twitter:image" content="https://the87project.com/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('the87-theme');
+    if(!t){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="/site.css?v=15">
+<link rel="stylesheet" href="/theme.css?v=10">
+<style>
+/* Page-specific only. Everything a poll entry already has — the bus frame, the
+   legend, the commentary, the section headings — is taken from site.css so this
+   page is the same object as the rest of the site. */
+.sp-page{ max-width:860px; margin:0 auto; padding:0 24px 72px; }
+.sp-hero{ padding:40px 0 30px; border-bottom:1px solid var(--line); }
+.sp-hero h1{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5.2vw,44px);
+  line-height:1.12; letter-spacing:-.02em; margin:12px 0 0; }
+.sp-hero h1 .amt{ color:var(--accent); }
+.sp-sub{ color:var(--ink-soft); font-size:15px; line-height:1.65; margin-top:14px; max-width:62ch; }
+.sp-pull{ margin:26px 0 0; padding:16px 20px; border-left:2px solid var(--accent); background:var(--hover-tint); }
+.sp-pull p{ font-size:16px; line-height:1.55; margin:0; }
+.sp-pull .cav{ display:block; margin-top:7px; font-size:13px; color:var(--ink-soft); }
+
+.sp-sec{ padding:34px 0 0; }
+.sp-sec > h2{ font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-soft); margin:0 0 12px; }
+.sp-bar{ display:flex; height:34px; border:1px solid var(--line); background:var(--rule); overflow:hidden; }
+.sp-bar span{ display:block; border-right:1px solid var(--bg); }
+.sp-bar span:last-child{ border-right:0; }
+.sp-bar .seg-b{ background:repeating-linear-gradient(45deg,var(--ink-soft),var(--ink-soft) 3px,transparent 3px,transparent 6px); }
+.sp-scale{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace;
+  font-size:11px; color:var(--ink-soft); margin-top:5px; }
+
+.sp-row{ display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+  padding:11px 0; border-top:1px solid var(--rule); width:100%; text-align:left;
+  background:none; border-left:0; border-right:0; border-bottom:0; color:inherit; font:inherit; }
+button.sp-row{ cursor:pointer; }
+button.sp-row:hover{ background:var(--hover-tint); }
+.sp-row .lbl{ font-size:16px; }
+.sp-row .amt{ font-family:'IBM Plex Mono',monospace; font-size:16px; white-space:nowrap; }
+.sp-row[aria-expanded="true"] .lbl, .sp-row[aria-expanded="true"] .amt{ color:var(--accent); font-weight:500; }
+.sp-row .caret{ color:var(--ink-soft); font-size:13px; }
+.sp-flag{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em;
+  color:var(--ink-soft); border:1px solid var(--dk-border); padding:1px 5px; margin-left:7px; white-space:nowrap; }
+
+.sp-panel{ border-left:2px solid var(--accent); background:var(--hover-tint); padding:18px 20px; margin:2px 0 14px; }
+.sp-panel h3{ font-family:'Space Grotesk',sans-serif; font-size:20px; margin:0 0 4px; font-weight:700; }
+.sp-bn{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-soft); margin:0 0 4px; }
+.sp-why{ font-size:15px; line-height:1.65; color:var(--text-warm); margin:8px 0 0; max-width:62ch; }
+.sp-kid{ display:flex; justify-content:space-between; gap:12px; padding:9px 0;
+  border-top:1px solid var(--line-soft); width:100%; text-align:left; background:none;
+  border-left:0; border-right:0; border-bottom:0; color:inherit; font:inherit; cursor:pointer; }
+.sp-kid:hover .klbl{ color:var(--accent); }
+.sp-kid .klbl{ font-size:15px; }
+.sp-kid .kamt{ font-family:'IBM Plex Mono',monospace; font-size:15px; white-space:nowrap; }
+.sp-kid[aria-expanded="true"] .klbl,.sp-kid[aria-expanded="true"] .kamt{ color:var(--accent); font-weight:500; }
+
+.sp-people{ padding:2px 0 16px; }
+.sp-people .bdrow{ margin:12px 0 10px; }
+.sp-count{ font-size:16px; line-height:1.5; margin:10px 0 10px; max-width:58ch; }
+.sp-people .analysis{ margin-top:12px; }
+
+.sp-note{ font-size:13px; color:var(--ink-soft); margin-top:10px; line-height:1.6; max-width:68ch; }
+.sp-method h2{ font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:-.01em;
+  color:var(--ink); margin:34px 0 10px; }
+.sp-method p{ margin:0 0 13px; max-width:66ch; line-height:1.7; }
+.sp-method li{ margin-bottom:7px; }
+@media (max-width:620px){
+  .sp-bar{ height:26px; }
+  .sp-row .lbl,.sp-row .amt{ font-size:15px; }
+  .sp-page{ padding:0 16px 56px; }
+  .sp-panel{ padding:16px 14px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#money">Skip to the content</a>
+
+<nav aria-label="Site header">
+  <div class="nav-inner">
+    <a class="brand" href="/">The <span class="brand-87">87</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="/polls/">All polls</a>
+      <a class="nav-link" href="/where-you-sit/">Find my seat</a>
+      <a class="nav-link" href="./" aria-current="page">The money</a>
+      <a class="nav-link" href="/about/">About</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="sp-page">
+
+<header class="sp-hero">
+  <span class="entry-meta">Where the money goes</span>
+  <h1>Of every <span class="amt">£100</span> the government spent last year</h1>
+  <p class="sp-sub">The government spent £1,360.1bn in the financial year to March 2026. That is outturn, not forecast. Nobody can picture £1,360.1bn, so every figure here is its share of £100. Each column is rounded, so the two add up to a penny either side of a hundred.</p>
+  <div class="sp-pull">
+    <p id="pullLine"></p>
+    <span class="cav">Both are published figures for the same year. How close they are is a coincidence, not a finding.</span>
+  </div>
+</header>
+
+<section class="sp-sec" id="money">
+  <h2>It came from</h2>
+  <div class="sp-bar" id="barFrom" role="img" aria-label="Bar showing the sources of every £100 of government spending"></div>
+  <div class="sp-scale"><span>£0</span><span>£100</span></div>
+  <div id="listFrom"></div>
+  <p class="sp-note" id="fromNote"></p>
+</section>
+
+<section class="sp-sec">
+  <h2>It went on</h2>
+  <div class="sp-bar" id="barTo" role="img" aria-label="Bar showing what every £100 of government spending was spent on"></div>
+  <div class="sp-scale"><span>£0</span><span>£100</span></div>
+  <div id="listTo"></div>
+  <p class="sp-note">Open a line to see what is inside it. Where the people a payment reaches are counted, there is a bus. Most of the budget has no such count, and those lines say why.</p>
+</section>
+
+<section class="sp-sec sp-method">
+  <h2>How to read this</h2>
+  <p><strong>Pounds and passengers are different units.</strong> Spending is a share of £100. People are a share of 87, the capacity of a London double-decker, the same as everywhere else on the site. A pound is never drawn as a passenger, however neatly it would fit.</p>
+  <p><strong>One passenger is about <span id="seatPeople"></span> people.</strong> The denominator is the whole UK population, so the bus is the country rather than the people eligible for the payment being described.</p>
+  <p><strong>A bus is only drawn where someone counts the people.</strong> DWP publishes a caseload for each benefit it pays. For most of the rest of the budget there is no count, and for some of it there could not be: defence cannot be supplied to one person and withheld from the next, so how many of 87 it reaches has no answer rather than a missing one. Each line says which it is.</p>
+  <p><strong>Receiving is not being entitled.</strong> A caseload counts who was paid. It does not count who was eligible and never claimed. DWP publishes a take-up rate for three benefits only, and only one of those can be applied to the caseload used here, so Pension Credit is the one payment with a second bus. Nor does a caseload follow the money to whoever ends up better off: rent paid to a tenant may end up with a landlord, and nothing here traces that.</p>
+  <p><strong>Caseloads cannot be added up.</strong> One person holds several of these at once. A pensioner can appear in the state pension, pension credit, attendance allowance and winter fuel payments. Add the buses together and you get more claimants than there are people in Britain, so each bus stands on its own.</p>
+  <p><strong>A per-person figure appears only where the count is of people.</strong> Universal credit and housing benefit are counted by family, so dividing the money by the caseload describes a household while reading as a person. Those rows carry no per-person figure.</p>
+  <p><strong>The two classifications do not line up.</strong> The spending categories are the Treasury's, which groups by function. The benefit detail is DWP's, which groups by benefit. Social protection as the Treasury counts it is wider than the benefits DWP pays, and the difference — mostly social care run by local authorities — is shown as its own line rather than dropped.</p>
+
+  <h2>Sources</h2>
+  <ul class="method-list">
+    <li><strong>Spending by function, and the total.</strong> HM Treasury, <a href="https://www.gov.uk/government/statistics/public-expenditure-statistical-analyses-2026">Public Expenditure Statistical Analyses 2026</a>, chapter 4 table 4.2. Outturn for 2025-26. Total managed expenditure £1,360.1bn.</li>
+    <li><strong>Benefit spending and caseloads.</strong> DWP, <a href="https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026">Benefit expenditure and caseload tables, Autumn 2026</a>, tables 1a and 1c. Outturn for 2025-26.</li>
+    <li><strong>Tax receipts.</strong> HMRC, <a href="https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk">HMRC tax and NICs receipts</a>, table 2. Outturn for 2025-26.</li>
+    <li><strong>Borrowing.</strong> ONS, <a href="https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/latest">Public sector finances</a>, October 2026 bulletin: £134.3bn in the financial year ending March 2026, 4.4% of GDP.</li>
+    <li><strong>Take-up.</strong> DWP, <a href="https://www.gov.uk/government/statistics/income-related-benefits-estimates-of-take-up-financial-year-ending-2025/income-related-benefits-estimates-of-take-up-financial-year-ending-2025">Income-related benefits: estimates of take-up, financial year ending 2025</a>.</li>
+    <li><strong>Population.</strong> ONS, <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/provisionalpopulationestimatefortheuk/latest">provisional UK population estimate, mid-2025</a>: 69,487,000. Provisional.</li>
+  </ul>
+  <p class="sp-note">One figure here is derived rather than measured: council tax, business rates and other income is what is left once HMRC receipts are taken off total receipts, and total receipts are themselves spending minus borrowing. It is marked on the line. Spotted a mistake? <a href="mailto:support@the87project.com?subject=The%2087%20correction">Report a correction</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links" role="navigation" aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/about/#methodology">Methodology &amp; sources</a>
+      <a href="/polls/">All the polls</a>
+      <a href="/where-you-sit/">Where you sit</a>
+      <a href="mailto:support@the87project.com?subject=The%2087%20correction">Report a correction</a>
+      <a href="mailto:support@the87project.com">Contact</a>
+    </div>
+    <strong>About the numbers.</strong> Spending is shown as a share of every £100 the government spent. People are shown as a share of 87, the capacity of a London double-decker. Every figure links to the release it came from.
+  </div>
+  <p class="footer-note">Typefaces: Space Grotesk and Inter, used under the SIL Open Font License.</p>
+</footer>
+
+<script src="/bus87.js?v=1"></script>
+<script src="/spending/spending-data.js?v=2"></script>
+<script src="/spending/spending.js?v=2"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  if(!toggle) return;
+  var iconSun = toggle.querySelector('.icon-sun');
+  var iconMoon = toggle.querySelector('.icon-moon');
+  function syncIcons(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    iconSun.hidden = !isDark;
+    iconMoon.hidden = isDark;
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  syncIcons();
+  toggle.addEventListener('click', function(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    if(isDark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme','dark'); }
+    try{ localStorage.setItem('the87-theme', root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); }catch(e){}
+    syncIcons();
+  });
+})();
+</script>
+</body>
+</html>
