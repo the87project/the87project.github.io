@@ -144,7 +144,8 @@ window.THE87_GOATCOUNTER = 'the87project';
 })();
 </script>
 
-<script src="/bus87.js?v=1"></script>
+<script src="/bus87.js?v=2"></script>
+<script src="/card87.js?v=1"></script>
 <script src="/entries.js?v=107"></script>
 <script>
 (function(){
@@ -1303,96 +1304,27 @@ async function sharePoll(btn){
     window.prompt('Copy this link', url);
   }
 }
-let _assetCache = {};
-function dataUri(path, mime){
-  if(!_assetCache[path]) _assetCache[path] = fetch(path).then(r => { if(!r.ok) throw new Error(path); return r.blob(); }).then(b => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); }));
-  return _assetCache[path];
-}
-function wrapLines(text, ctx, maxW){
-  const words = text.split(/\s+/), lines = [];
-  let cur = '';
-  words.forEach(w => {
-    const t = cur ? cur + ' ' + w : w;
-    if(ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t;
-  });
-  if(cur) lines.push(cur);
-  return lines;
-}
-const xmlEsc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* The card itself is drawn by /card87.js, which the spending page uses too. */
 async function saveBusImage(btn){
   const id = btn.getAttribute('data-id');
   const art = document.getElementById('poll-' + id);
   const e = ENTRIES.find(x => x.id === id);
   const room = art && art.querySelector('svg.room');
   if(!room || !e){ actStatus(btn, 'Not available for this one'); return; }
-  actStatus(btn, 'Making image…');
+  actStatus(btn, 'Making image\u2026');
   try{
-    const [busPng, fBlack, fArch] = await Promise.all([
-      dataUri('/bus.png'), dataUri('/fonts/archivo-black-latin-400-normal.woff2'), dataUri('/fonts/archivo-latin-wght-normal.woff2')
-    ]);
-    await document.fonts.ready;
-    const W = 1200, PAD = 56;
-    const cv = document.createElement('canvas'); const ctx = cv.getContext('2d');
-    ctx.font = '700 40px "Space Grotesk", Georgia, serif';
-    const qLines = wrapLines(e.question, ctx, (W - PAD * 2) * 0.86);  // margin of safety: the saved picture can use a wider fallback font
-    ctx.font = '500 20px Inter, Arial, sans-serif';
-    const legend = Array.from(art.querySelectorAll('.legend .legend-item')).map(li => ({
-      color: li.querySelector('.legend-swatch').style.background, text: li.textContent.replace(/\s+/g, ' ').trim()
-    }));
-    // legend rows
-    let lx = PAD, ly = 0, legendRows = [[]];
-    legend.forEach(l => {
-      const w = ctx.measureText(l.text).width + 44;
-      if(lx + w > W - PAD && legendRows[legendRows.length - 1].length){ legendRows.push([]); lx = PAD; }
-      legendRows[legendRows.length - 1].push({...l, x: lx}); lx += w;
+    await CARD87.save({
+      kicker: e.catLabel + ' \u00b7 ' + e.date + (e.estimate ? ' \u00b7 ESTIMATE' : ''),
+      headline: e.question,
+      busSvg: room,
+      legend: Array.from(art.querySelectorAll('.legend .legend-item')).map(li => ({
+        color: li.querySelector('.legend-swatch').style.background,
+        text: li.textContent.replace(/\s+/g, ' ').trim()
+      })),
+      source: 'Source: ' + e.source,
+      filename: 'the87-' + id + '.png',
+      shareTitle: e.question
     });
-    const srcText = 'Source: ' + e.source;
-    ctx.font = '500 17px Inter, Arial, sans-serif';
-    const srcLines = wrapLines(srcText, ctx, W - PAD * 2);
-    const qH = qLines.length * 50;
-    const busH = Math.round((W - PAD * 2) * 650 / 1792);
-    let y = 78 + 34;                    // below the red band + meta line
-    const metaY = y; y += 18;
-    const qY = y + 38; y += qH + 14;
-    const busY = y; y += busH + 10;
-    const legY = y + 20; y += legendRows.length * 36 + 14;
-    const srcY = y + 18; y += srcLines.length * 24 + 24;
-    const footY = y + 22; const H = footY + 40;
-    /* the markup says href="/bus.png" with a leading slash, which this pattern
-       did not allow, so the drawn bus was never swapped for its data URI and
-       every saved card came out as passengers floating with no bus around them */
-    const busSvg = room.outerHTML.replace(/href="\/?(bus|bus-departing)\.png"/g, () => `href="${busPng}"`);
-    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`
-      + `<defs><style>@font-face{font-family:'Archivo Black';src:url(${fBlack}) format('woff2');}@font-face{font-family:'Archivo';font-weight:100 900;src:url(${fArch}) format('woff2');}</style></defs>`
-      + `<rect width="${W}" height="${H}" fill="#FAF6EC"/>`
-      + `<rect width="${W}" height="78" fill="#DC241F"/>`
-      + `<text x="${PAD}" y="53" font-family="'Space Grotesk',Arial Black,sans-serif" font-size="30" fill="#FFF6E0" letter-spacing="1">THE 87 PROJECT</text>`
-      + `<text x="${W - PAD}" y="52" text-anchor="end" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="18" fill="#FFF6E0">UK public opinion, one double-decker at a time</text>`
-      + `<text x="${PAD}" y="${metaY}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" letter-spacing="2" fill="#6A7077">${xmlEsc((e.catLabel + ' · ' + e.date + (e.estimate ? ' · ESTIMATE' : '')).toUpperCase())}</text>`
-      + qLines.map((l, i) => `<text x="${PAD}" y="${qY + i * 50}" font-family="'Space Grotesk',Georgia,serif" font-weight="700" font-size="40" fill="#1A1A1A">${xmlEsc(l)}</text>`).join('')
-      + busSvg.replace('<svg ', `<svg x="${PAD}" y="${busY}" width="${W - PAD * 2}" height="${busH}" `)
-      + legendRows.map((row, ri) => row.map(l => `<rect x="${l.x}" y="${legY + ri * 36 - 14}" width="18" height="18" rx="3" fill="${xmlEsc(l.color)}"/><text x="${l.x + 26}" y="${legY + ri * 36 + 1}" font-family="Inter,Arial,sans-serif" font-weight="500" font-size="20" fill="#1A1A1A">${xmlEsc(l.text)}</text>`).join('')).join('')
-      + srcLines.map((l, i) => `<text x="${PAD}" y="${srcY + i * 24}" font-family="Inter,Arial,sans-serif" font-size="17" fill="#6A7077">${xmlEsc(l)}</text>`).join('')
-      + `<text x="${PAD}" y="${footY}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18" fill="#DC241F">the87project.com</text>`
-      + `</svg>`;
-    const img = new Image();
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
-    const scale = 2;
-    const out = document.createElement('canvas'); out.width = W * scale; out.height = H * scale;
-    const c2 = out.getContext('2d'); c2.scale(scale, scale);
-    // Safari/WebKit often leaves embedded pictures blank on the first draw of an SVG, so decode first and draw twice
-    if(img.decode) { try{ await img.decode(); }catch(_){} }
-    c2.drawImage(img, 0, 0, W, H);
-    await new Promise(r => setTimeout(r, 80));
-    c2.clearRect(0, 0, W, H); c2.drawImage(img, 0, 0, W, H);
-    const blob = await new Promise(res => out.toBlob(res, 'image/png'));
-    const file = new File([blob], 'the87-' + id + '.png', {type: 'image/png'});
-    if(navigator.canShare && navigator.canShare({files: [file]}) && window.matchMedia('(pointer:coarse)').matches){
-      await navigator.share({files: [file], title: e.question});
-    } else {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    }
     actStatus(btn, 'Image saved');
   }catch(err){
     if(err && err.name === 'AbortError'){ actStatus(btn, ''); return; }

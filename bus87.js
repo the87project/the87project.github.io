@@ -55,7 +55,9 @@ function shade(hex, f){
   return '#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');
 }
 
-function personSvg(x, y, color, rand, scale, hollow){
+/* `attrs` rides on the figure's own group so a page can find one passenger
+   again after the fact (the spending page names who they are on hover). */
+function personSvg(x, y, color, rand, scale, hollow, attrs){
   // hollow = "don't know / unsure": a full, countable figure rendered in flat soft grey with
   // grey outlines, and drawn behind the coloured passengers — present but not competing for attention
   const skin = hollow ? '#D6D2C7' : SKIN[Math.floor(rand()*SKIN.length)];
@@ -66,7 +68,7 @@ function personSvg(x, y, color, rand, scale, hollow){
   const S = hollow
     ? 'stroke="#7A7568" stroke-width="1" stroke-linejoin="round"'
     : 'stroke="#141414" stroke-width="0.9" stroke-linejoin="round"';
-  let p = `<g opacity="${hollow ? 0.9 : 1}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${scale})">`;
+  let p = `<g ${attrs || ''} opacity="${hollow ? 0.9 : 1}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${scale})">`;
   // legs
   p += `<rect x="-2.7" y="3" width="2" height="7.4" rx="0.9" fill="${trouser}" ${S}/>`;
   p += `<rect x="0.7" y="3" width="2" height="7.4" rx="0.9" fill="${trouser}" ${S}/>`;
@@ -210,7 +212,7 @@ function roomSvg(groups, seedNum, flipped, stableFaces){
     const jy = (r() - .5) * 7;
     const sc = SC * (0.95 + r() * 0.1);
     if(s.seated) svg += chairSvg(s.x + jx, s.y + jy, sc);
-    svg += personSvg(s.x + jx, s.y + jy, g.color, r, sc, hollow);
+    svg += personSvg(s.x + jx, s.y + jy, g.color, r, sc, hollow, `class="pax" data-g="${assign[i]}"`);
   };
   const isHollow = i => /don'?t know|unsure|undecided/i.test(groups[assign[i]].label);
   const wipeId = 'wp' + seedNum + (flipped ? 'f' : '');

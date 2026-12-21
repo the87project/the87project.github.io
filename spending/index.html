@@ -96,7 +96,50 @@ button.sp-row:hover{ background:var(--hover-tint); }
   color:var(--ink); margin:34px 0 10px; }
 .sp-method p{ margin:0 0 13px; max-width:66ch; line-height:1.7; }
 .sp-method li{ margin-bottom:7px; }
+
+/* the scale control, and the salary box behind "my share" */
+.sp-scale-ctl{ margin:28px 0 0; }
+.sp-tax{ border:1px solid var(--line); background:var(--hover-tint); padding:14px 16px; margin:12px 0 0; }
+.sp-tax label{ display:block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-soft); margin-bottom:7px; }
+.sp-tax input{ font-family:'IBM Plex Mono',monospace; font-size:17px; padding:8px 10px; width:160px;
+  border:1px solid var(--dk-border); background:var(--bg); color:var(--ink); }
+.sp-tax .out{ font-size:15px; line-height:1.6; margin:10px 0 0; max-width:60ch; }
+.sp-tax .cav{ font-size:13px; color:var(--ink-soft); line-height:1.6; margin:8px 0 0; max-width:62ch; }
+
+.sp-pax{ font-size:13px; color:var(--ink-soft); margin:9px 0 0; min-height:1.5em; }
+.room-wrap .pax{ cursor:default; }
+
+/* the line you draw, and then and now */
+.sp-sec .sortbtn:disabled{ opacity:.45; cursor:default; }
+.sp-sec .sortbtn:disabled:hover{ transform:none; border-color:var(--dk-border); color:var(--ink-soft); }
+#timeChart{ display:block; width:100%; height:auto; touch-action:none; cursor:crosshair;
+  border:1px solid var(--line); background:var(--bg); margin-top:14px; }
+.sp-delta{ font-family:'IBM Plex Mono',monospace; font-size:13px; }
+.sp-pick{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:28px 0 14px; }
+.sp-pick label{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-soft); }
+.sp-pick select{ font-family:'IBM Plex Mono',monospace; font-size:15px; padding:6px 8px;
+  border:1px solid var(--dk-border); background:var(--bg); color:var(--ink); }
+
+/* rebalance */
+.mix-row{ display:grid; grid-template-columns:minmax(0,1fr) 190px 150px; gap:14px; align-items:center;
+  padding:8px 0; border-top:1px solid var(--rule); }
+.mix-name{ font-size:15px; }
+.mix-slider{ width:100%; accent-color:var(--accent); }
+.mix-val{ font-family:'IBM Plex Mono',monospace; font-size:15px; text-align:right; white-space:nowrap; }
+.mix-delta{ color:var(--ink-soft); font-size:12px; }
+.mix-total{ display:flex; justify-content:space-between; align-items:baseline;
+  border-top:2px solid var(--ink); padding-top:10px; margin-top:14px;
+  font-family:'IBM Plex Mono',monospace; font-size:17px; }
+.mix-line{ font-size:15px; line-height:1.65; margin:10px 0 0; max-width:62ch; }
+.mix-reset{ margin-left:auto; }
+#mixMode{ display:inline-flex; gap:7px; }
+
 @media (max-width:620px){
+  .mix-row{ grid-template-columns:minmax(0,1fr) 120px; }
+  .mix-slider{ grid-column:1 / -1; }
+  .mix-val{ grid-column:2; grid-row:1; }
   .sp-bar{ height:26px; }
   .sp-row .lbl,.sp-row .amt{ font-size:15px; }
   .sp-page{ padding:0 16px 56px; }
@@ -132,9 +175,28 @@ button.sp-row:hover{ background:var(--hover-tint); }
   <p class="sp-sub">The government spent £1,360.1bn in the financial year to March 2026. That is outturn, not forecast. Nobody can picture £1,360.1bn, so every figure here is its share of £100. Each column is rounded, so the two add up to a penny either side of a hundred.</p>
   <div class="sp-pull">
     <p id="pullLine"></p>
-    <span class="cav">Both are published figures for the same year. How close they are is a coincidence, not a finding.</span>
+    <span class="cav" id="pullCav">Both are published figures for the same year. How close they are is a coincidence, not a finding.</span>
   </div>
 </header>
+
+<div class="sp-scale-ctl">
+  <div class="bdrow" id="scaleBar" role="group" aria-label="Choose the sum the budget is shown as">
+    <span class="sortbar-label">Show as</span>
+    <button class="sortbtn active" type="button" data-scale="100" aria-pressed="true">Every £100</button>
+    <button class="sortbtn" type="button" data-scale="1000" aria-pressed="false">Every £1,000</button>
+    <button class="sortbtn" type="button" data-scale="me" aria-pressed="false">My share</button>
+  </div>
+  <div class="sp-tax" id="taxBox" hidden>
+    <label for="salary">Your pay before tax, a year</label>
+    <input id="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="35,000">
+    <p class="out" id="taxOut"></p>
+    <p class="cav">Income tax and employee National Insurance at 2025-26 rates for England, Wales and
+    Northern Ireland, worked out in your browser and sent nowhere. Scotland has its own six bands and is
+    not covered. VAT, council tax and duties are not in it, because a salary does not tell you what you
+    paid in those. Your tax is not earmarked: dividing it up this way is a way of picturing the budget,
+    the same convention HMRC uses in its annual tax summaries, not a statement about where your money went.</p>
+  </div>
+</div>
 
 <section class="sp-sec" id="money">
   <h2>It came from</h2>
@@ -150,6 +212,42 @@ button.sp-row:hover{ background:var(--hover-tint); }
   <div class="sp-scale"><span>£0</span><span>£100</span></div>
   <div id="listTo"></div>
   <p class="sp-note">Open a line to see what is inside it. Where the people a payment reaches are counted, there is a bus. Most of the budget has no such count, and those lines say why.</p>
+</section>
+
+<section class="sp-sec" id="timeSec">
+  <h2>How it has changed</h2>
+  <p class="sp-sub">Debt interest took £6.61 of every £100 in 2003-04. Before the line is drawn for you:
+  put your finger or your pointer on the chart and draw what you think happened to it between then and now.</p>
+  <svg id="timeChart" viewBox="0 0 760 330" role="img" aria-label="An empty chart from 2003-04 to 2025-26, pounds of every 100 up the side, to draw a line on"></svg>
+  <div class="bdrow"><button class="sortbtn" id="timeReveal" type="button" disabled>Show the real line</button></div>
+  <div id="timeVerdict"></div>
+
+  <div id="thenBlock" hidden>
+    <div class="sp-pick">
+      <label for="thenYear">Compare this year with</label>
+      <select id="thenYear"></select>
+    </div>
+    <div id="thenNow"></div>
+  </div>
+</section>
+
+<section class="sp-sec" id="mixSec">
+  <h2>Move the money</h2>
+  <p class="sp-sub">£1 of this £100 is £13.6bn. Drag a line and either the borrowing moves or the books
+  stop balancing — those are different claims, so you pick which one you are making.</p>
+  <div class="bdrow">
+    <span class="sortbar-label">Difference goes to</span>
+    <span id="mixMode" role="group" aria-label="What absorbs the difference">
+      <button class="sortbtn active" type="button" data-mix="borrow" aria-pressed="true">Borrowing</button>
+      <button class="sortbtn" type="button" data-mix="balance" aria-pressed="false">Nowhere: balance it</button>
+    </span>
+    <button class="sortbtn mix-reset" id="mixReset" type="button">Reset</button>
+  </div>
+  <div id="mixRows"></div>
+  <div id="mixOut"></div>
+  <p class="sp-note">This is arithmetic and nothing more. It does not say a service could be run for less,
+  it does not say what a cut would do to the people in the buses above, and it holds tax receipts still
+  while you move spending. Real budgets move both.</p>
 </section>
 
 <section class="sp-sec sp-method">
@@ -191,9 +289,12 @@ button.sp-row:hover{ background:var(--hover-tint); }
   <p class="footer-note">Typefaces: Space Grotesk and Inter, used under the SIL Open Font License.</p>
 </footer>
 
-<script src="/bus87.js?v=1"></script>
-<script src="/spending/spending-data.js?v=2"></script>
-<script src="/spending/spending.js?v=2"></script>
+<script src="/bus87.js?v=2"></script>
+<script src="/spending/spending-data.js?v=3"></script>
+<script src="/card87.js?v=1"></script>
+<script src="/spending/spending.js?v=3"></script>
+<script src="/spending/spending-time.js?v=1"></script>
+<script src="/spending/spending-mix.js?v=1"></script>
 <script>
 (function(){
   var root = document.documentElement;
