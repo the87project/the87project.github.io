@@ -24,11 +24,23 @@
   var money = function(v){ return '£' + v.toFixed(2); };
   var bn = function(v){ return '£' + (Math.abs(v) * BN_PER_POUND).toFixed(1) + 'bn'; };
 
-  rows.innerHTML = D.to.filter(function(t){ return t.bn > 0; }).map(function(t){
-    var hi = Math.max(base[t.k] * 2, base[t.k] + 2).toFixed(2);
+  /* Every slider runs 0 to the same number. Giving each line its own maximum
+     put all twelve handles in the middle, so £1.11 of recreation looked the
+     size of £29.95 of social protection. One scale, headroom above the
+     biggest line, and the handles sit where the money actually is. */
+  var MAX = Math.ceil(Math.max.apply(null, D.to.map(function(t){ return base[t.k]; })) * 1.2 / 5) * 5;
+
+  var ticks = '';
+  for(var tk = 0; tk <= MAX; tk += 10){
+    ticks += '<span class="mix-tick" style="left:calc(7px + ' + (tk / MAX * 100) + '% - '
+          + (tk / MAX * 14) + 'px)">£' + tk + '</span>';
+  }
+  rows.innerHTML = '<div class="mix-row mix-axis" aria-hidden="true"><span></span>'
+      + '<span class="mix-ticks">' + ticks + '</span><span></span></div>'
+    + D.to.filter(function(t){ return t.bn > 0; }).map(function(t){
     return '<div class="mix-row" data-k="' + t.k + '">'
       + '<span class="mix-name">' + t.n + '</span>'
-      + '<input class="mix-slider" type="range" min="0" max="' + hi + '" step="0.05" value="'
+      + '<input class="mix-slider" type="range" min="0" max="' + MAX + '" step="0.05" value="'
       + base[t.k].toFixed(2) + '" data-k="' + t.k + '" aria-label="' + t.n + ', pounds of every 100">'
       + '<span class="mix-val" data-v="' + t.k + '"></span>'
       + '</div>';
@@ -46,6 +58,14 @@
     D.to.forEach(function(t){
       var el = rows.querySelector('[data-v="' + t.k + '"]');
       if(!el) return;
+      /* the red runs from the left to wherever the handle is, so the length
+         of one line against another is the comparison */
+      var sl = rows.querySelector('.mix-slider[data-k="' + t.k + '"]');
+      if(sl){
+        var f = (7 + now[t.k] / MAX * (sl.clientWidth - 14)) / (sl.clientWidth || 1) * 100;
+        sl.style.backgroundImage = 'linear-gradient(to right, var(--accent) 0 ' + f.toFixed(2)
+          + '%, var(--rule) ' + f.toFixed(2) + '% 100%)';
+      }
       var d = now[t.k] - base[t.k];
       el.innerHTML = money(now[t.k])
         + (Math.abs(d) >= 0.01
@@ -102,4 +122,6 @@
   });
 
   paint();
+  // the fill is worked out in pixels, so it has to be redrawn when they change
+  window.addEventListener('resize', paint, {passive:true});
 })();

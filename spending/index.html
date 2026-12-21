@@ -126,7 +126,27 @@ button.sp-row:hover{ background:var(--hover-tint); }
 .mix-row{ display:grid; grid-template-columns:minmax(0,1fr) 190px 150px; gap:14px; align-items:center;
   padding:8px 0; border-top:1px solid var(--rule); }
 .mix-name{ font-size:15px; }
-.mix-slider{ width:100%; accent-color:var(--accent); }
+/* a known thumb size, so the tick row above the sliders lines up with them */
+/* The filled part of the track is the point of this section: how long the
+   red bar is, is how much of the £100 that line takes. It is painted as a
+   background on the input itself, because WebKit has no progress pseudo-
+   element, and kept 6px tall inside a 20px control so there is still
+   something to grab. */
+.mix-slider{ width:100%; -webkit-appearance:none; appearance:none; height:20px; margin:0;
+  background-color:transparent; background-repeat:no-repeat; background-size:100% 6px;
+  background-position:0 center; border-radius:3px; }
+.mix-slider::-webkit-slider-runnable-track{ height:20px; background:transparent; }
+.mix-slider::-moz-range-track{ height:6px; background:transparent; }
+.mix-slider::-moz-range-progress{ height:6px; background:transparent; }
+.mix-slider::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:14px; height:14px;
+  border-radius:50%; background:var(--accent); border:0; margin-top:3px; }
+.mix-slider::-moz-range-thumb{ width:14px; height:14px; border-radius:50%; background:var(--accent); border:0; }
+.mix-slider:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.mix-axis{ border-top:0; padding-bottom:0; }
+.mix-ticks{ position:relative; display:block; height:14px; }
+.mix-axis{ padding-top:14px; }
+.mix-tick{ position:absolute; top:0; transform:translateX(-50%); font-family:'IBM Plex Mono',monospace;
+  font-size:10px; color:var(--ink-soft); }
 .mix-val{ font-family:'IBM Plex Mono',monospace; font-size:15px; text-align:right; white-space:nowrap; }
 .mix-delta{ color:var(--ink-soft); font-size:12px; }
 .mix-total{ display:flex; justify-content:space-between; align-items:baseline;
@@ -140,6 +160,8 @@ button.sp-row:hover{ background:var(--hover-tint); }
   .mix-row{ grid-template-columns:minmax(0,1fr) 120px; }
   .mix-slider{ grid-column:1 / -1; }
   .mix-val{ grid-column:2; grid-row:1; }
+  .mix-axis .mix-ticks{ grid-column:1 / -1; }
+  .mix-axis > span:first-child,.mix-axis > span:last-child{ display:none; }
   .sp-bar{ height:26px; }
   .sp-row .lbl,.sp-row .amt{ font-size:15px; }
   .sp-page{ padding:0 16px 56px; }
@@ -294,7 +316,7 @@ button.sp-row:hover{ background:var(--hover-tint); }
 <script src="/card87.js?v=1"></script>
 <script src="/spending/spending.js?v=3"></script>
 <script src="/spending/spending-time.js?v=1"></script>
-<script src="/spending/spending-mix.js?v=1"></script>
+<script src="/spending/spending-mix.js?v=3"></script>
 <script>
 (function(){
   var root = document.documentElement;
