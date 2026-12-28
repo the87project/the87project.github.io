@@ -53,14 +53,22 @@
    things that break are forced, so the width and padding still come from
    the shared sheets and this bar stays identical to every other page's. */
 nav[aria-label="Site header"]{
-  height:64px !important;
+  position:sticky !important; top:0 !important; margin:0 !important;
+  height:64px !important; z-index:60 !important; pointer-events:auto !important;
   background:var(--bg) !important;
   border-bottom:1px solid var(--rule) !important;
 }
+/* max-width and margin are the two that make it float: site.css shrinks the
+   inner bar to 440px and gives it "margin:7px auto 0", which is an inset,
+   centred strip with a gap above it. Nailing colour and height alone left
+   it floating, so every one of them is pinned here. */
 nav[aria-label="Site header"] .nav-inner{
-  height:100% !important; background:transparent !important;
+  max-width:none !important; margin:0 !important; width:auto !important;
+  height:100% !important; padding:0 16px !important;
+  background:transparent !important;
   border:0 !important; border-radius:0 !important; box-shadow:none !important;
-  transform:none !important; opacity:1 !important;
+  backdrop-filter:none !important;
+  transform:none !important; opacity:1 !important; pointer-events:auto !important;
 }
 nav[aria-label="Site header"] .nav-link{ display:block !important; }
 nav[aria-label="Site header"] .brand{ display:inline !important; }
