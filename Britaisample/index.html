@@ -45,6 +45,25 @@
    and no figure to read. */
 .about-page{ max-width:1180px; margin:0 auto; padding:0 24px; }
 .about-page .about-section{ padding:34px 0 64px; }
+/* The bar, nailed down. site.css makes the header transparent and hides its
+   links while a "scrolled" class is on it, and theme.css puts both back; if
+   either sheet is stale in a cache you get a see-through bar with the page
+   text running underneath it. This page runs no scroll script, so there is
+   no state to honour: one height, one colour, links always up. Only the
+   things that break are forced, so the width and padding still come from
+   the shared sheets and this bar stays identical to every other page's. */
+nav[aria-label="Site header"]{
+  height:64px !important;
+  background:var(--bg) !important;
+  border-bottom:1px solid var(--rule) !important;
+}
+nav[aria-label="Site header"] .nav-inner{
+  height:100% !important; background:transparent !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  transform:none !important; opacity:1 !important;
+}
+nav[aria-label="Site header"] .nav-link{ display:block !important; }
+nav[aria-label="Site header"] .brand{ display:inline !important; }
 /* the only h1 on the site that isn't the masthead, so it is styled here
    rather than in site.css, one size up from the About page's h2 */
 .about-inner h1{
