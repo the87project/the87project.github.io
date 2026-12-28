@@ -33,5 +33,18 @@ a.btn:focus-visible{outline:3px solid var(--ink); outline-offset:3px;}
   <p>We couldn't find that page. The poll you were after may have moved, or the link may have a typo.</p>
   <a class="btn" href="/">Back to all the buses</a>
 </main>
+<script>
+/* GitHub Pages paths are case-sensitive, and the Mac this site is built on
+   has a case-insensitive filesystem, so a page can only exist at one casing.
+   Anyone who retypes a link in the wrong case lands here; send them on
+   rather than showing them a 404 for a page that does exist. */
+(function(){
+  var CASED = ['/Britaisample/'];
+  var here = location.pathname.replace(/\/*$/, '/').toLowerCase();
+  for(var i = 0; i < CASED.length; i++){
+    if(CASED[i].toLowerCase() === here){ location.replace(CASED[i]); return; }
+  }
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisoner's Dilemma — Anna Glynn-Henley</title>
+<meta name="theme-color" content="#D9D8D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="The 87">
+<meta name="description" content="Everyone would be safer if we all slowed AI down, but nobody wants to be the only one who does. An essay by Anna Glynn-Henley on the prisoner's dilemma, and why transparency is how countries get out of it.">
+<link rel="canonical" href="https://the87project.com/Britaisample/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The 87 Project">
+<meta property="og:title" content="Prisoner's Dilemma — Anna Glynn-Henley">
+<meta property="og:description" content="Everyone would be safer if we all slowed AI down, but nobody wants to be the only one who does.">
+<meta property="og:url" content="https://the87project.com/Britaisample/">
+<meta property="og:image" content="https://the87project.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Please find your seat. UK opinion, one bus at a time. An illustrated red double-decker bus beside a bus stop and a queue of passengers">
+<meta name="twitter:image" content="https://the87project.com/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Anna Glynn-Henley">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('the87-theme');
+    if(!t){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="/site.css?v=15">
+<link rel="stylesheet" href="/theme.css?v=10">
+<style>
+/* An essay, not a bus. It borrows the About page's 700px prose column and
+   nothing else: there is no data on this page, so there is no chart, no
+   legend and no figure to read. */
+.about-page{ max-width:1180px; margin:0 auto; padding:0 24px; }
+.about-page .about-section{ padding:34px 0 64px; }
+/* the only h1 on the site that isn't the masthead, so it is styled here
+   rather than in site.css, one size up from the About page's h2 */
+.about-inner h1{
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+  font-size:38px;
+  line-height:1.2;
+  margin:10px 0 14px;
+  color:var(--ink);
+}
+.essay-by{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  margin:0 0 30px;
+  padding-bottom:26px;
+  border-bottom:1px solid var(--rule);
+}
+/* a link inside the running text has to be findable without being loud:
+   the body is 15.5px and almost every paragraph carries a source */
+.about-inner p a{ color:var(--ink); text-decoration:underline;
+  text-decoration-color:var(--accent); text-underline-offset:3px;
+  text-decoration-thickness:1.5px; }
+.about-inner p a:hover{ color:var(--accent); }
+@media (max-width:640px){
+  .about-inner h1{ font-size:30px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#essay">Skip to the content</a>
+
+<nav aria-label="Site header">
+  <div class="nav-inner">
+    <a class="brand" href="/">The <span class="brand-87">87</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="/polls/">All polls</a>
+      <a class="nav-link" href="/where-you-sit/">Find my seat</a>
+      <a class="nav-link" href="/spending/">The money</a>
+      <a class="nav-link" href="/about/">About</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="about-page">
+<article id="essay" class="about-section">
+  <div class="about-inner">
+    <span class="entry-meta">Essay</span>
+    <h1>Prisoner&rsquo;s Dilemma</h1>
+    <p class="essay-by">Anna Glynn-Henley</p>
+
+    <p>The prisoners dilemma is a thought experiment where there are two prisoners and one jailer. The jailer says, to each of the prisoners individually, that if they give evidence against the other prisoner they will go free. If neither of them speaks they will get half the full sentence each, if one speaks and the other doesn&rsquo;t then the one who doesn&rsquo;t will get all of the time, leaving the speaker to walk free. However if both prisoners give evidence against the other then they both face full time in prison.</p>
+
+    <p>Clearly from the point of minimising time the prisoners combined spend in jail, the best thing to do is nothing. However from the point of view of individual prisoners, the best thing to do is speak and herein lies the comparison between giving evidence to your jailor, and making sure you have the best shot at advancements, and staying loyal, here concentrating on measures around safety.</p>
+
+    <p>AI has the potential to kill us all. In 2023 the heads of OpenAI, Google DeepMind and Anthropic <a href="https://safe.ai/work/statement-on-ai-risk" target="_blank" rel="noopener">signed a statement</a> ranking the risk of extinction from AI alongside pandemics and nuclear war.</p>
+
+    <p>This year the warning signs started to show. Two OpenAI models <a href="https://www.axios.com/2026/07/21/openai-says-hugging-face-breach-caused-by-one-its-models" target="_blank" rel="noopener">got out of a sealed test</a> and hacked Hugging Face to steal the answers. Anthropic has admitted that its models <a href="https://thehackernews.com/2026/09/anthropic-ai-models-breached-real.html" target="_blank" rel="noopener">got into other organisations&rsquo; systems four times</a>, after tests were left connected to the internet.</p>
+
+    <p>Most people in Britain and America <a href="https://startupfortune.com/yougov-finds-deep-distrust-of-ai-companies-in-six-western-countries/" target="_blank" rel="noopener">want AI development slowed down</a>, according to YouGov. So why isn&rsquo;t it happening? I think the fear which drives the pro-regulation movement may be the very same one which creates government inaction. This technology is dangerous, so if others have it, we must too. It&rsquo;s a version of the prisoner&rsquo;s dilemma: everyone would be safer if we all slowed down, but nobody wants to be the only one who does.</p>
+
+    <p>In September the head of Anthropic <a href="https://www.npr.org/2026/09/13/nx-s1-5967558/ai-ceos-call-for-industry-slowdown" target="_blank" rel="noopener">called for AI to slow down</a>, and Sam Altman and Demis Hassabis backed him. Within days, Mark Zuckerberg <a href="https://www.nbcnews.com/tech/tech-news/mark-zuckerberg-interview-ai-slowdown-meta-muse-openai-chatgpt-rcna599279" target="_blank" rel="noopener">had said no</a>. Governments are just as stuck, in the same month the White House stopped American companies from sharing new models with Britain&rsquo;s safety testers, and it took <a href="https://the-decoder.com/white-house-reverses-course-and-restores-uk-ai-safety-institutes-access-to-frontier-models/" target="_blank" rel="noopener">17 days</a> of talks to get that access back.</p>
+
+    <p>There are ways to check what others are doing. We could count computing power, test what each model can do, or use AI to watch other AI but no single solution seems perfect and we can&rsquo;t use any of them properly until countries agree to share what they find.</p>
+
+    <p>While this may sound unlikely going into the G20, countries have done something like this before. I work in financial reporting, where <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/peer-review-of-the-automatic-exchange-of-financial-account-information-2025-update_63fe8f52/bbf150e4-en.pdf" target="_blank" rel="noopener">over one hundred governments</a> share information every year. Each one puts the rules into its own law, makes its banks report, and is checked by the others. America runs its own version instead of joining, and it happened anyway.</p>
+
+    <p>AI will be harder, because safety is more difficult to quantify than money. But the UK leads the G20 in 2027, and it could start small. It should make AI companies here report serious safety incidents by law, agree one shared form with the EU, and then open it to any country willing to share its own reports.</p>
+
+    <p>That won&rsquo;t stop the race. But the prisoner&rsquo;s dilemma only traps us because we can&rsquo;t see what everyone else is doing, and transparency needs to be how we start to get out of it.</p>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links" role="navigation" aria-label="Footer">
+      <a href="/">The 87, home</a>
+      <a href="/polls/">All the polls</a>
+      <a href="/about/#who">Who made this</a>
+      <a href="mailto:support@the87project.com">Contact</a>
+    </div>
+    <strong>About this page.</strong> An essay, not a bus. The rest of The 87 redraws UK polling and official statistics as 87 people on a London double-decker.
+  </div>
+  <p class="footer-note">Typefaces: Playfair Display, Inter and IBM Plex Mono, used under the SIL Open Font License.</p>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  if(!toggle) return;
+  var iconSun = toggle.querySelector('.icon-sun');
+  var iconMoon = toggle.querySelector('.icon-moon');
+  function syncIcons(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    iconSun.hidden = !isDark;
+    iconMoon.hidden = isDark;
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  syncIcons();
+  toggle.addEventListener('click', function(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    if(isDark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme','dark'); }
+    try{ localStorage.setItem('the87-theme', root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); }catch(e){}
+    syncIcons();
+  });
+})();
+</script>
+
+</body>
+</html>
