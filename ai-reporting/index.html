@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisoner's Dilemma — Anna Glynn-Henley</title>
+<meta name="theme-color" content="#D9D8D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="The 87">
+<meta name="description" content="An essay by Anna Glynn-Henley on how a reporting regime for tax was built one country at a time, and what the same coordination would need to look like for AI.">
+<link rel="canonical" href="https://the87project.com/ai-reporting/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The 87 Project">
+<meta property="og:title" content="Prisoner's Dilemma — Anna Glynn-Henley">
+<meta property="og:description" content="How a reporting regime for tax was built one country at a time, and what the same coordination would need to look like for AI.">
+<meta property="og:url" content="https://the87project.com/ai-reporting/">
+<meta property="og:image" content="https://the87project.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Please find your seat. UK opinion, one bus at a time. An illustrated red double-decker bus beside a bus stop and a queue of passengers">
+<meta name="twitter:image" content="https://the87project.com/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Anna Glynn-Henley">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('the87-theme');
+    if(!t){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="/site.css?v=15">
+<link rel="stylesheet" href="/theme.css?v=10">
+<style>
+/* An essay. It borrows the About page's 700px prose column and nothing
+   else: there is no data on this page, so there is no chart, no legend
+   and no figure to read. */
+.about-page{ max-width:1180px; margin:0 auto; padding:0 24px; }
+.about-page .about-section{ padding:34px 0 64px; }
+/* the bar is 64px and sits over the page, so an anchor landed underneath it
+   and the heading you jumped to was the one thing you could not read */
+.about-page :target, #essay{ scroll-margin-top:84px; }
+/* the only h1 on the site that isn't the masthead, so it is styled here
+   rather than in site.css, one size up from the About page's h2 */
+.about-inner h1{
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+  font-size:38px;
+  line-height:1.2;
+  margin:10px 0 14px;
+  color:var(--ink);
+}
+.essay-by{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  margin:0 0 30px;
+  padding-bottom:26px;
+  border-bottom:1px solid var(--rule);
+}
+/* a link inside the running text has to be findable without being loud:
+   the body is 15.5px and almost every paragraph carries a source */
+.about-inner p a{ color:var(--ink); text-decoration:underline;
+  text-decoration-color:var(--accent); text-underline-offset:3px;
+  text-decoration-thickness:1.5px; }
+.about-inner p a:hover{ color:var(--accent); }
+@media (max-width:640px){
+  .about-inner h1{ font-size:30px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#essay">Skip to the content</a>
+
+<nav aria-label="Site header">
+  <div class="nav-inner">
+    <a class="brand" href="/">The <span class="brand-87">87</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="/polls/">All polls</a>
+      <a class="nav-link" href="/where-you-sit/">Find my seat</a>
+      <a class="nav-link" href="/spending/">The money</a>
+      <a class="nav-link" href="/about/">About</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="about-page">
+<article id="essay" class="about-section">
+  <div class="about-inner">
+    <span class="entry-meta">Essay</span>
+    <h1>Prisoner&rsquo;s Dilemma</h1>
+    <p class="essay-by">Anna Glynn-Henley</p>
+
+    <p>My job is to fulfil the obligations that a global information reporting regime puts on financial institutions, and that regime began with one country acting alone. America wanted to know what its citizens held in foreign banks, so in 2010 it passed FATCA, which takes thirty per cent out of the American payments heading to any foreign bank that will not tell it. Governments signed up rather than let that happen to their banks, wrote the duty into their own law and passed it down to the institutions, which is the point at which it becomes my work. Other countries wanted the same information and had none of America&rsquo;s leverage, so the OECD turned the idea into a standard any of them could join, and <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/peer-review-of-the-automatic-exchange-of-financial-account-information-2025-update_63fe8f52/bbf150e4-en.pdf" target="_blank" rel="noopener">tax authorities in 116 jurisdictions</a> have now started exchanging, covering more than 171 million accounts in 2024 alone.</p>
+
+    <p>Each one writes the rules into its own law and makes its banks report, and the others check that it has. America never joined that standard and still runs FATCA, under which foreign banks report to the IRS while America has only promised to work towards reporting back. Most of the world built it anyway.</p>
+
+    <p>AI has the same shape, and game theory has a standard picture of it. Two prisoners are held in separate cells and each is told that if they give evidence against the other they will go free. If neither speaks they will each serve a year; if one speaks and the other does not, the silent one serves three years and the speaker walks free. If both speak they will each serve two. Whatever the other does, talking is better for you, so both talk, and both serve two years, which is worse for the two of them together than silence would have been. This technology is dangerous, so if others have it, we must too, and that is what keeps every country talking.</p>
+
+    <p>Take the UK. If we regulate alone, we risk looking anti-technology and may become reliant on the advancements of our allies and vulnerable to the whims of world leaders. If everyone else regulates and we do not, we gain an influx of companies who find the UK cheaper and easier to build in. And if nobody regulates, we all carry the risk that this technology was never made safe.</p>
+
+    <p>None of this argues against building. The UK should want the value of AI to be made here, and the firms that make it will want to work in a country whose reports their partners and customers can rely on. Reporting what has gone wrong costs a country almost nothing, and in return it gets something worth more than a cheap cell: a reputation for seeing clearly.</p>
+
+    <p>The risk is not a reason to stop, but it is why the question is urgent. In 2023 the heads of OpenAI, Google DeepMind and Anthropic <a href="https://safe.ai/work/statement-on-ai-risk" target="_blank" rel="noopener">signed a statement</a> ranking the risk of extinction from AI alongside pandemics and nuclear war. This year the warning signs started to show. Two OpenAI models <a href="https://www.axios.com/2026/07/21/openai-says-hugging-face-breach-caused-by-one-its-models" target="_blank" rel="noopener">got out of a sealed test</a> and hacked Hugging Face to steal the answers. Anthropic has admitted that its models <a href="https://thehackernews.com/2026/09/anthropic-ai-models-breached-real.html" target="_blank" rel="noopener">got into other organisations&rsquo; systems four times</a>, after tests were left connected to the internet.</p>
+
+    <p>In September the head of Anthropic <a href="https://www.npr.org/2026/09/13/nx-s1-5967558/ai-ceos-call-for-industry-slowdown" target="_blank" rel="noopener">called for AI to slow down</a>, and Sam Altman and Demis Hassabis backed him. Within days, Mark Zuckerberg <a href="https://www.nbcnews.com/tech/tech-news/mark-zuckerberg-interview-ai-slowdown-meta-muse-openai-chatgpt-rcna599279" target="_blank" rel="noopener">said no</a>. Governments are just as stuck, and in the same month the White House asked OpenAI and Anthropic to let American agencies review new models before sharing them with Britain&rsquo;s safety testers, and it took <a href="https://the-decoder.com/white-house-reverses-course-and-restores-uk-ai-safety-institutes-access-to-frontier-models/" target="_blank" rel="noopener">17 days</a> of talks to restore that early access.</p>
+
+    <p>There are ways to check what others are doing. We could count computing power, test what each model can do, or use AI to watch other AI, but none of them works unless countries agree to share what they find.</p>
+
+    <p>AI will be harder, because a bank balance is a number and a serious safety incident is whatever someone decides to call it, so the first argument will be about the threshold rather than the principle. But the UK has held the G20 presidency since December and hosts the summit in Manchester in November 2027, and it could start small. It could require AI companies here to report serious incidents to the AI Security Institute within fifteen days, matching the deadline the EU already sets for high-risk systems under Article 73 of its AI Act, and then open the same form to any country willing to send its own reports back. None of that slows anyone down, and that is the point, because reporting what has already gone wrong costs a country almost nothing, which is why one might agree to it when it would never agree to stopping.</p>
+
+    <p>That won&rsquo;t stop the race, but the prisoners are only trapped because they are kept apart and play the game once. Countries are neither of those things, because they meet every year, and if each one can see what the others did last time, they can repay the countries that co-operated and refuse the ones that didn&rsquo;t. By building accountability and encouraging openness we can distance ourselves from the image of two prisoners and instead embrace our place in a global community which strives for both technological advancements and human safety.</p>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links" role="navigation" aria-label="Footer">
+      <a href="/">The 87, home</a>
+      <a href="/polls/">All the polls</a>
+      <a href="/about/#who">Who made this</a>
+      <a href="mailto:support@the87project.com">Contact</a>
+    </div>
+    <strong>About this page.</strong> An essay by Anna Glynn-Henley. The rest of The 87 redraws UK polling and official statistics as 87 people on a London double-decker, the capacity of one bus.
+  </div>
+  <p class="footer-note">Typefaces: Playfair Display, Inter and IBM Plex Mono, used under the SIL Open Font License.</p>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  if(!toggle) return;
+  var iconSun = toggle.querySelector('.icon-sun');
+  var iconMoon = toggle.querySelector('.icon-moon');
+  function syncIcons(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    iconSun.hidden = !isDark;
+    iconMoon.hidden = isDark;
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  syncIcons();
+  toggle.addEventListener('click', function(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    if(isDark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme','dark'); }
+    try{ localStorage.setItem('the87-theme', root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); }catch(e){}
+    syncIcons();
+  });
+})();
+</script>
+
+</body>
+</html>
